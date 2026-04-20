@@ -1,0 +1,62 @@
+<main id="{{ pageitem.data.id | slugify }}" class="biblio">
+    <header>
+        <h1>{{ pageitem.data.title }}</h1>
+    </header>
+    {% for biblio in bibliography %}
+        <div class="subtoc">
+            <nav class="toc">
+                <ol>
+                    {% for ref in biblio.entries %}
+                        {% set refletter = ref.refAbr[0] %}
+                        {% if refletter == "_" %}
+                            {% set refletter = ref.refAbr[1] %}
+                        {% endif %}
+                        {# create title with letter #}
+                        {% if loop.first %}
+                            <li>
+                                <a href="#toc-{{ refletter | slugify }}">{{ refletter | slugify }}</a>
+                            </li>
+                            {% set titleLetter = refletter | slugify %}
+                        {% else %}
+                            {% if refletter | slugify != titleLetter %}
+                                <li>
+                                    <a href="#toc-{{ refletter | slugify }}">{{ refletter | slugify }}</a>
+                                </li>
+                            {% endif %}
+                            {% set titleLetter = refletter | slugify %}
+                        {% endif %}
+                    {% endfor %}
+                </ol>
+            </nav>
+        </div>
+        <article class="jsonList">
+            <article class="bibliocontent">{{ pageitem.templateContent | updateBib(bibliography, pageitem.data.id) |  safe }}</article>
+            <dl>
+                {% for ref in biblio.entries %}
+                    {% set refletter = ref.refAbr[0] %}
+                    {% if refletter == "_" %}
+                        {% set refletter = ref.refAbr[1] %}
+                    {% endif %}
+                    {% if loop.first %}
+                    </dl>
+                    <h2 id="toc-{{ refletter | slugify }}">{{ refletter | slugify }}</h2>
+                    <dl>
+                        {% set titleLetter = refletter | slugify %}
+                    {% else %}
+                        {% if refletter | slugify != titleLetter and refletter.length > 0 %}
+                        </dl>
+                        <h2 id="toc-{{ refletter | slugify }}">{{ refletter | slugify }}</h2>
+                        <dl>
+                        {% endif %}
+                        {% set titleLetter = refletter | slugify %}
+                    {% endif %}
+                    <dt id="dt-{{ ref.refAbr | slugify }}">{{ ref.refAbr | markdownifyInline | safe }}</dt>
+                    <dd id="dd-{{ ref.refAbr | slugify }}">
+                        {{ ref.refLong | markdownifyInline | externalLinks | safe }}
+                    </dd>
+                {% endfor %}
+            </dl>
+        </article>
+    {% endfor %}
+</main>
+<script src="/js/biblio.js"></script>

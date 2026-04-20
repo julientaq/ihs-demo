@@ -1,0 +1,20 @@
+@font-face {
+  font-family: ikob;
+  font-style: normal;
+  font-weight: 600;
+  src: url(/fonts/happy-times-NG_bold_master_web.woff2);
+}
+
+@font-face {
+  font-family: ikob;
+  font-style: italic;
+  font-weight: 400;
+  src: url(/fonts/happy-times-NG_italic_master_web.woff2);
+}
+
+@font-face {
+  font-family: ikob;
+  font-style: italic;
+  font-weight: 400;
+  src: url(/fonts/happy-times-NG_regular_master_web.woff2);
+}

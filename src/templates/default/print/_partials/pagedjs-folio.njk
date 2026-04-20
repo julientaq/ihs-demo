@@ -1,0 +1,11 @@
+{% for division in toc %}
+    {% for item in division.items %}
+        {% if item.id == pageitem.data.id %}
+            #toc-{{ item.id }} { --toc-page-number: "{{ item.startpage }}";}
+            #{{ item.id }} {
+            --page-start: {{ item.startpage }};
+            counter-reset: page {{ item.startpage }};
+            }
+        {% endif %}
+    {% endfor %}
+{% endfor %}

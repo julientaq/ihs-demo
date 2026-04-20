@@ -1,0 +1,19 @@
+{# page accueil catalogue #}
+{% if pageitem.data.heroImage %}
+    {% for collFig in collections.illustrations %}
+        {% set incoll = collFig.data.id | lower | replace(".", "") | replace(" ", "") | replace(" ", "") | trim %}
+        {% set pageid = pageitem.data.heroImage | lower | replace(".", "") | replace(" ", "") | replace(" ", "") | trim %}
+        {% if incoll == pageid %}
+            <figure class="background" id="{{ pageid }}-{{ collFig.data.id | slugify }}">
+                <img src="{% if book.site.imageSourceUrl %}{{ site.imageSourceUrl }}/{% else %}/images/{% endif %}{{ collFig.data.id }}_{{ collFig.data.original_id }}.{{ collFig.data.original_suffix }}"
+                     alt="{{ collFig.data.alt }}" />
+            </figure>
+        {% endif %}
+    {% endfor %}
+{% endif %}
+<header>
+    <h1>{{ pageitem.data.title }}</h1>
+    {% if pageitem.data.author %}<p class="author">{{ pageitem.data.author }}</p>{% endif %}
+    {% if pageitem.data.subtitle %}<p class="subtitle">{{ pageitem.data.subtitle }}</p>{% endif %}
+</header>
+<article>{{ pageitem.templateContent | markdownify | safe }}</article>

@@ -1,0 +1,75 @@
+<main id="{{ pageitem.data.id | slugify }}"
+      class="{{ pageitem.data.sectionclass }}">
+    {% if pageitem.data.heroImage == true %}
+        {% for collFig in collections.figures %}
+            {% set incoll = collFig.data.id | lower | replace(".", "") | replace(" ", "") | replace(" ", "") | trim %}
+            {% set pageid = heroImage | lower | replace(".", "") | replace(" ", "") | replace(" ", "") | trim %}
+            {% if incoll == pageid %}
+                <figure class="image-hero hero"
+                        role="figure"
+                        aria-label="{{ collFig.data.caption }}">
+                    <img class="background"
+                         src="{% if book.site.imageSourceUrl %}{{ book.site.imageSourceUrl }}/{% else %}/images/{% endif %}{{ collFig.data.id }}_{{ collFig.data.original_id }}.{{ collFig.data.original_suffix }}"
+                         alt="{{ collFig.data.caption }}"
+                         oncontextmenu="return true;" />
+                </figure>
+            {% endif %}
+        {% endfor %}
+    {% else %}
+        <header>
+            <h1>
+                {% if pageitem.data.indexid %}<span class="number">{{ pageitem.data.titlenum }}</span>{% endif %}
+                {{ pageitem.data.title }}
+            </h1>
+            {% if pageitem.data.subtitle %}<p class="subtitle">{{ pageitem.data.subtitle }}</p>{% endif %}
+            {% if pageitem.data.signature != "bottom" %}
+                {% if pageitem.data.author != 'louvre' %}
+                    <p class="signature">{{ pageitem.data.author }}</p>
+                    <p class="author-poste">{{ pageitem.data.authorposte }}</p>
+                {% endif %}
+            {% endif %}
+        </header>
+    {% endif %}
+    {% if pageitem.data.subtoc == true %}
+        <section class="subtoc">
+            {{ pageitem.data.content |  addID(pageitem.data.id) |  toc(tags=['h2']) | safe }}
+        </section>
+    {% endif %}
+    <section class="content">
+        {% if pageitem.data.heroImage== true %}
+            <header>
+                <h1>
+                    {% if pageitem.data.indexid %}<span class="number">{{ pageitem.data.titlenum }}</span>{% endif %}
+                    {{ pageitem.data.title }}
+                </h1>
+                {% if pageitem.data.subtitle %}<p class="subtitle">{{ pageitem.data.subtitle }}</p>{% endif %}
+                {% if pageitem.data.signature != "bottom" %}
+                    {% if pageitem.data.author != 'louvre' %}
+                        <p class="signature">{{ pageitem.data.author }}</p>
+                        <p class="author-poste">{{ pageitem.data.authorposte }}</p>
+                    {% endif %}
+                {% endif %}
+            </header>
+        {% endif %}
+        {% set urlbase = "/" | url %}
+        {{ pageitem.templateContent | markdownify | addID(pageitem.data.id) | notePerChapters(pageitem.data.id)|  noteWithoutBracket |  resetImgUrl(urlbase) | intralinks(collections, output) | safe }}
+        {% if signature == "bottom" %}
+            {% if author != 'louvre' %}
+                <p class="signature">{{ pageitem.data.author }}</p>
+                <p class="author-poste">{{ pageitem.data.authorposte }}</p>
+            {% endif %}
+        {% endif %}
+        {% if pageitem.data.heroImage %}
+            {% for collFig in collections.illustrations %}
+                {% set incoll = collFig.data.contextual_id | lower | replace(".", "") | replace(" ", "") | replace(" ", "") | trim %}
+                {% set pageid = pageitem.data.heroImage | lower | replace(".", "") | replace(" ", "") | replace(" ", "") | trim %}
+                {% if incoll == pageid %}
+                    <p id="herofigcaption">
+                        <span class="heroimagenumber">{{ collFig.data.contextual_id }}</span> <span class="heroimagecaption">{{ collFig.data.caption | markdownifyInline | safe }}</span>
+                    </p>
+                {% endif %}
+            {% endfor %}
+        {% endif %}
+        <script src="{{"/js/" | url}}/subtocManipulation.js"></script>
+        {% include "../_partials/formats.njk" %}
+    </main>

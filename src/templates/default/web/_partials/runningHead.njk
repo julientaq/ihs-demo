@@ -1,0 +1,44 @@
+<nav class="nextPrev">
+    {% set bookunit = pageitem.data.id | getBookUnit(collections.wholebookweb, toc, pageitem.data.sorties) %}
+    {% if pageitem.data.runningheadprev %}
+        {# add a custom prev #}
+        <span class="previous">{{ pageitem.data.runningheadprev | markdownifyInline | safe }}</span>
+    {% elif bookunit.prev.data %}
+        {% set prevurl = outputUrlFolder + "/" + (bookunit.prev.data.id) %}
+        <a class="previous"
+           title="Page précédente — {{ bookunit.prev.data.title }}"
+           href="{{ prevurl }}">
+            <span class="label">
+                {% if bookunit.prev.data.indexid %}<span class="number">{{ bookunit.prev.data.essainum }}.</span>{% endif %}
+                {% if bookunit.prev.data.titlemenu %}
+                    {{ bookunit.prev.data.titlemenu | markdownifyInline | safe }}
+                {% else %}
+                    {{ bookunit.prev.data.title | markdownifyInline | safe }}
+                {% endif %}
+            </span>
+        </a>
+    {% else %}
+        <span></span>
+    {% endif %}
+    <span class="runninghead-title">{% include "./currentPageTitle.njk" %}</span>
+    {% if pageitem.data.runningheadnext %}
+        <span class="next">{{ pageitem.data.runningheadnext | markdownifyInline | safe }}</span>
+        {# add a custom next #}
+    {% elif bookunit.next.data %}
+        {% set nexturl = outputUrlFolder + "/" +  (bookunit.next.data.id) %}
+        <a class="next"
+           title="Page suivante — {{ bookunit.next.data.title }}"
+           href="{{ nexturl }}">
+            <span class="label">
+                {% if bookunit.next.data.indexid %}<span class="number">{{ bookunit.next.data.essainum }}.</span>{% endif %}
+                {% if bookunit.next.data.titlemenu %}
+                    {{ bookunit.next.data.titlemenu | markdownifyInline | safe }}
+                {% else %}
+                    {{ bookunit.next.data.title | markdownifyInline | safe }}
+                {% endif %}
+            </span>
+        </a>
+    {% else %}
+        <span></span>
+    {% endif %}
+</nav>

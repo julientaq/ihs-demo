@@ -1,0 +1,33 @@
+{% if pageitem.data.heroImage %}
+    {% for collFig in collections.illustrations %}
+        {% set incoll = collFig.data.id | trim %}
+        {% set pageid = pageitem.data.heroImage | trim %}
+        {% if incoll == pageid %}
+            <figure class="image-hero"
+                    id="{{ pageitem.data.title | slugify }}-{{ collFig.data.id | slugify }}">
+                <img class="background"
+                     src="{% if book.site.imageSourceUrl %}{{ book.site.imageSourceUrl }}/{% else %}{{"/images/" | url }}{% endif %}{{ collFig.data.id }}_{{ collFig.data.original_id }}.{{ collFig.data.original_suffix }}"
+                     alt="{{ pageitem.data.heroimagecaption }}" />
+            </figure>
+        {% endif %}
+    {% endfor %}
+{% endif %}
+<header>
+    <h1>{{ pageitem.data.title }}</h1>
+    {% if pageitem.data.author %}<p class="author">{{ pageitem.data.author }}</p>{% endif %}
+    {% if pageitem.data.subtitle %}<p class="subtitle">{{ pageitem.data.subtitle }}</p>{% endif %}
+</header>
+{% if pageitem.templateContent %}<article>{{ pageitem.templateContent | markdownify | safe }}</article>{% endif %}
+{% if pageitem.data.endingImage %}
+    {% for collFig in collections.illustrations %}
+        {% set incoll = collFig.data.id | lower | replace(".", "") | replace(" ", "") | replace(" ", "") | trim %}
+        {% set pageid = pageitem.data.endingImage | lower | replace(".", "") | replace(" ", "") | replace(" ", "") | trim %}
+        {% if incoll == pageid %}
+            <figure class="same-endingImage"
+                    id="{{ pageid }}-{{ collFig.data.id | slugify }}">
+                <img src="{% if book.site.imageSourceUrl %}{{ book.site.imageSourceUrl }}/{% else %}{{"/images/" | url }}{% endif %}{{ collFig.data.id }}_{{ collFig.data.original_id }}.{{ collFig.data.original_suffix }}"
+                     alt="{{ collFig.data.alt }}" />
+            </figure>
+        {% endif %}
+    {% endfor %}
+{% endif %}

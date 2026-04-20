@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="{{ book.metadata.language }}">
+    <head>
+        <title>{%- include "./_partials/titlemeta.njk" %}
+        — {{ book.metadata.title }}. {{ book.metadata.subtitle }}</title>
+        {% include "./_partials/head.njk" %}
+    </head>
+    <body class="{{ bodyclass }} {{ pageitem.data.type }} {{ pageitem.data.bodyclass }}  {% block bodyclass %} {% endblock bodyclass %}"
+          lang="{{ book.metadata.language }}">
+        <script>document.body.classList.add("js-accepted");</script>
+        {% block menu %}
+            {% include "./_partials/menu.njk" %}
+        {% endblock menu %}
+        {% block sommaire %}
+        {% endblock sommaire %}
+        {% block nav %}
+        {% endblock nav %}
+        {% block content %}
+            {% if pageitem.data.gabarit %}
+                {% include "./gabarits/"+pageitem.data.gabarit %}
+            {% elif pageitem.data.type == "cover" %}
+                {% include "./gabarits/web-cover.njk" %}
+            {% elif pageitem.data.type == "tdm" %}
+                {% include "./gabarits/web-tdm.njk" %}
+            {% elif pageitem.data.type == "colophon" %}
+                {% include "./gabarits/web-single.njk" %}
+            {% elif pageitem.data.type == "catalogue" %}
+                {% include "./gabarits/web-catalogue.njk" %}
+            {% elif pageitem.data.type == "404" %}
+                {% include "./gabarits/web-404.njk" %}
+            {% elif pageitem.data.type == "front" %}
+                {% include "./gabarits/web-single.njk" %}
+            {% elif pageitem.data.type == "essai" %}
+                {% include "./gabarits/web-essai.njk" %}
+            {% elif pageitem.data.type == "biblio" %}
+                {% include "./gabarits/web-biblio.njk" %}
+            {% elif pageitem.data.type == "back" %}
+                {% include "./gabarits/web-single.njk" %}
+            {% elif pageitem.data.type == "credits" %}
+                {% include "./gabarits/web-credits.njk" %}
+            {% elif pageitem.data.type == "notice" %}
+                {% include "./gabarits/web-notice.njk" %}
+            {% elif pageitem.data.type == "annexe" %}
+                {% include "./gabarits/web-annexe.njk" %}
+            {% else %}
+                {% include "./gabarits/web-single.njk" %}
+            {% endif %}
+        {% endblock content %}
+        {% block nextbit %}
+        {% endblock nextbit %}
+        {% block footer %}
+        {% endblock footer %}
+        {% block scripts %}
+            <script src="/js/footnotes.js"></script>
+            <script src="/js/commonScripts.js"></script>
+        {% endblock scripts %}
+        {% block scriptsup %}
+        {% endblock scriptsup %}
+    </body>
+</html>

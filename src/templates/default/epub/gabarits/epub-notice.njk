@@ -1,0 +1,76 @@
+<header>
+    {% for artefact in pageitem.data.artefacts %}
+        <div class="artefact">
+            <p class='cat-author'>{{ artefact.author }}</p>
+            <h1>
+                <span class="cat-number">{{ pageitem.data.title | replace('Cat. ', '') }}
+                    {% if loop.length > 1 %}<span class="cat-number-sub">{{ loop.index }}</span>{% endif %}
+                </span>
+                <span class="cat-metaname">{{ artefact.title | markdownifyInline | safe }}</span>
+            </h1>
+        </div>
+    {% endfor %}
+</header>
+<aside class="cat-images">
+    {% for artefact in pageitem.data.artefacts %}
+        {% set incoll = "" %}
+        {% for collFig in collections.figures %}
+            {% if artefact.id == collFig.data.id %}
+                {% set incoll = collFig %}
+            {% endif %}
+        {% endfor %}
+        <figure role="figure" aria-label="{{ incoll.data.alt }}">
+            {# <div class="buttons"></div> #}
+            <img data-deepzoomurl="{{ book.site.tilesSourceUrl }}/{{ incoll.data.id }}"
+                 id="{{ incoll.data.id }}"
+                 src="{% if book.site.imageSourceUrl %}{{ book.site.imageSourceUrl }}/{% else %}/images/{% endif %}{{ incoll.data.id }}_{{ incoll.data.original_id }}.{{ incoll.data.original_suffix }}"
+                 alt="{{ incoll.data.alt }}"
+                 {% if incoll.data.long_desc %}longdesc="#longdesc-{{ incoll.data.id | slugify }}"{% endif %}
+                 oncontextmenu="return true;" />
+            {% if incoll.data.long_desc %}
+                <p id="longdesc-{{ incoll.data.id | slugify }}" class="longdesc-only">
+                    {{ incoll.data.long_desc | markdownifyInline | safe }}
+                </p>
+            {% endif %}
+            <p class="credit">
+                <span class="namecreditphoto">
+                    {% if incoll.data.creditnumerique %}
+                        {{ incoll.data.creditnumerique }}
+                    {% else %}
+                        {{ incoll.data.credit }}
+                    {% endif %}
+                </span>
+            </p>
+        </figure>
+    {% endfor %}
+</aside>
+<article class="content cat">
+    <aside class="meta">
+        {% for artefact in pageitem.data.artefacts %}
+            {% if pageitem.data.artefacts.length > 1 %}
+                {% if artefact.view %}<span class="notice-vue-num">Vue {{ artefact.view }}:</span>{% endif %}
+                <h2>{{ artefact.title | markdownifyInline | safe }}</h2>
+            {% endif %}
+            {% if artefact.medium %}<p>{{ artefact.medium | markdownifyInline | safe }}</p>{% endif %}
+            {% if artefact.dimension %}<p>{{ artefact.dimension | markdownifyInline| safe }}</p>{% endif %}
+            {% if artefact.inventaire %}<p>{{ artefact.inventaire | markdownifyInline | safe }}</p>{% endif %}
+            {% if artefact.samedate %}<p>{{ artefact.samedate | markdownifyInline | safe }}</p>{% endif %}
+            {% if artefact.inscription %}<p>{{ artefact.inscription | markdownifyInline | safe }}</p>{% endif %}
+            {% if artefact.linkark %}
+                <p>
+                    {% set linklabel = "" %}
+                    {% if artefact.linkark.label %}
+                        {% set linklabel = artefact.linkark.label %}
+                    {% else %}
+                        {% set linklabel = artefact.linkark.url %}
+                    {% endif %}
+                    <a class="linkark"
+                       title="Nouvelle fenêtre - {{ linklabel }}"
+                       target="_blank"
+                       href="{{ artefact.linkark.url }}">{{ linklabel }}</a>
+                </p>
+            {% endif %}
+        {% endfor %}
+    </aside>
+    {{ pageitem.templateContent  | addID(pageitem.data.id) |   noteWithoutBracket | intralinks(collections, output)  | safe }}
+</article>

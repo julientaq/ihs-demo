@@ -1,0 +1,215 @@
+<main>
+    <header>
+        <h1 id="title">{{ title }}</h1>
+    </header>
+    <aside class="inputblock">
+        <label for="searchInput">Que recherchez-vous ?</label>
+        <input id="searchInput" type="text" />
+        <button id="searchIcon">
+            <svg xmlns="http://www.w3.org/2000/svg"
+                 width="24"
+                 height="24"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="white"
+                 stroke-width="2"
+                 stroke-linecap="round"
+                 stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+        </button>
+        <div class="andor">
+            <label>
+                <input type="radio" id="and" name="andor" value="and" checked>
+                <span>et</span>
+            </label>
+            <label>
+                <input type="radio" id="or" name="andor" value="or">
+                <span>ou</span>
+            </label>
+        </div>
+        <div class="previousSearch">
+            <button class="clearPrevious">Supprimer les précédentes recherches</button>
+        </div>
+    </aside>
+    <template class="searchspace">
+        <main class="content">
+            {% for item in collections.tableannex %}
+                <section class="data"
+                         datatype="table"
+                         id="{{ item.data.title | slugify }}"
+                         data-home-url="{{ item.url | htmlBaseUrl }}">
+                    <h1>
+                        {% if item.data.running %}
+                            {{ item.data.running | markdownifyInline | safe }}
+                        {% else %}
+                            {{ item.data.title }}
+                        {% endif %}
+                    </h1>
+                    <table>
+                        <tbody>
+                            {% for stele in cats %}
+                                {% if stele[item.data.subset.var] == item.data.subset.value %}
+                                    <tr id="stele-{{ stele.id }}">
+                                        {% for metainword in catsword | where("id", stele.id) %}
+                                            {% for column in item.data.table %}
+                                                {% if column.var == "historique" %}
+                                                    <td class="{{ column.var }}">{{ stele[column.var] }}</td>
+                                                {% elif column.var == "cat" %}
+                                                    <td class="{{ column.var }}">
+                                                        {% if stele[column.var] %}
+                                                            <a href="/catalogue/{{ stele.cat }}" data-steleid="stele-{{ stele.id }}"><span class="cat-word">Cat.</span>&#x202F;{{ stele[column.var] }}</a>
+                                                        {% endif %}
+                                                    </td>
+                                                {% else %}
+                                                    <td class="{{ column.var }}">
+                                                        {% if stele[column.var] %}
+                                                            <a href="/catalogue/{{ stele.cat }}" data-steleid="stele-{{ stele.id }}">{{ stele[column.var] | markdownifyInline | safe }}</a>
+                                                        {% endif %}
+                                                    </td>
+                                                {% endif %}
+                                            {% endfor %}
+                                        {% endfor %}
+                                    </tr>
+                                {% endif %}
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </section>
+            {% endfor %}
+            {% for item in collections.allContent %}
+                <section class="data"
+                         id="{{ item.data.title | slugify }}"
+                         data-home-url="{{ item.url | htmlBaseUrl }}">
+                    <h1>
+                        {% if item.data.running %}
+                            {{ item.data.running | markdownifyInline | safe }}
+                        {% else %}
+                            {{ item.data.title }}
+                        {% endif %}
+                    </h1>
+                    <h1>{% include "./_partials/currentPageTitle.njk" %}</h1>
+                    {{ item.templateContent | markdownify | notePerChapters(item.data.id) | intralinks(collections, output) | addID(item.data.id) | safe }}
+                </section>
+            {% endfor %}
+            {% for stele in cats %}
+                <section class="data"
+                         id="stele-{{ stele.cat | slugify }}"
+                         data-home-url="{{ "/catalogue" | htmlBaseUrl }}/{{ stele.cat }}/">
+                    <h1>Cat. {{ stele.cat }}</h1>
+                    {% for metainword in catsword | where("id", stele.id) %}
+                        <div class="meta">
+                            <h2>Cat. {{ stele.cat }}</h2>
+                            {% if  metainword.num %}<p class="stele-num">{{ metainword.num | markdownifyInline | safe }}</p>{% endif %}
+                            <p class="stele-num num-ligne-deux">
+                                {% if  stele.p %}<p class="stele-num stele-p">{{ stele.p }}</p>{% endif %}
+                                {% if  stele.cis %}<p class="stele-num stele-cis">{{ stele.cis }}</p>{% endif %}
+                                {% if  metainword.num_bn %}
+                                    <p class="stele-num stele-bn">{{ metainword.num_bn | markdownifyInline | safe }}</p>
+                                {% endif %}
+                            </p>
+                            <p class="stele-mat">
+                                <span class="meta-label">Matériau</span>
+                                <span class="meta-content">{{ metainword.materiau | markdownifyInline | safe }}</span>
+                            </p>
+                            <p class="stele-dim">
+                                <span class="meta-label">Dimensions</span>
+                                <span class="meta-content">{{ metainword.dimensions | markdownifyInline | safe }}</span>
+                            </p>
+                            <p class="stele-hist">
+                                <span class="meta-label">Historique</span>
+                                <span class="meta-content">{{ metainword.historique | markdownifyInline | safe }}</span>
+                            </p>
+                            {% if  metainword.historique_expo %}
+                                <p class="stele-expo">
+                                    <span class="meta-label">Historique</span>
+                                    <span class="meta-content">{{ metainword.historique_expo | markdownifyInline | safe }}</span>
+                                </p>
+                            {% endif %}
+                            {% if metainword.description %}
+                                <p class="stele-desc">
+                                    <span class="meta-label">Description</span>
+                                    <span class="meta-content">{{ metainword.description | markdownifyInline | intralinks(collections, output) | safe }}</span>
+                                </p>
+                            {% endif %}
+                            <div class="stele-trans">
+                                {% if metainword.insc_transcription %}
+                                    <p class="meta-label">{{ metainword.insc_lang | markdownifyInline | safe }}</p>
+                                    <p class="meta-subtitle">
+                                        Transcription
+                                        {% if metainword.insc_traduction %}et traduction{% endif %}
+                                         :
+                                    </p>
+                                {% endif %}
+                                <div class="trans-lines">
+                                    {% for item in metainword.insc_transcription %}{{ item | markdownify | safe }}{% endfor %}
+                                </div>
+                            </div>
+                            {% if metainword.insc_traduction %}
+                                <p class="stele-trad">{{ metainword.insc_traduction | markdownifyInline | safe }}</p>
+                            {% endif %}
+                            {% if metainword.insc_commentaire %}
+                                <p class="stele-commentaire">{{ metainword.insc_commentaire | markdownifyInline | safe }}</p>
+                            {% endif %}
+                            {# {% if stele.motif %}<p class="stele-motif">{{ stele.motif }}</p>{% endif %} #}
+                            {% if  metainword.biblio_notice %}
+                                <p class="stele-biblio">
+                                    <span class="meta-label">Bibliographie</span>
+                                    <span class="meta-content">{{ metainword.biblio_notice | markdownify | updateBib(bibliography, id) | replace("
+                                        <p>", "") | replace("</p>
+                                    ", "") | safe }}</span>
+                                </p>
+                            {% endif %}
+                            <p class="credit">Photo {{ stele.credit }}</p>
+                            {% if metainword.linkark %}
+                                {% for link in metainword.linkark | split(";") %}
+                                    <p class="stele-link-ark">
+                                        <a href="{{ link }}" target="_blank">
+                                            {% include "./icons/icone-lien-externe.njk" %}
+                                        Voir sur le site des collections du Louvre</a>
+                                    </p>
+                                {% endfor %}
+                            {% endif %}
+                        </div>
+                    </section>
+                {% endfor %}
+            {% endfor %}
+            <section class="data"
+                     id="indexepigraphie"
+                     data-home-url="{{"/index-epigraphique/" | htmlBaseUrl }}">
+                {{ item.templateContent | markdownify |  addID(item.data.id) | intralinks(collections, output) | | safe }}
+                {% include "../_partials/epigraphie.njk" %}
+            </section>
+            <section class="data"
+                     id="bibliographie"
+                     data-home-url="{{"/bibliographie/" | htmlBaseUrl }}">
+                {% for biblio in bibliography %}
+                    <h2>{{ biblio.title }}</h2>
+                    {% for ref in biblio.entries %}
+                        <p id="dt-{{ ref.refAbr | slugify }}">{{ ref.refAbr | markdownifyInline | safe }}</p>
+                        <p id="dd-{{ ref.refAbr | slugify }}">{{ ref.refLong | markdownifyInline | safe }}</p>
+                    {% endfor %}
+                {% endfor %}
+            </section>
+        </main>
+    </template>
+    <p class="searchNoResult">Il n’y a aucun résultat pour votre recherche</p>
+    <section class="results">
+    </section>
+</main>
+{% block side %}{% endblock %}
+{% block scripts %}
+    <script src="/js/text-annotator.min.js"></script>
+    <script src="/js/search.js"></script>
+{% endblock %}
+{% block nav %}
+    {% include "partials/runningHeadSearch.njk" %}
+{% endblock nav %}
+{% block scriptsup %}
+    <script>
+      const searchlink = document.querySelector('#recherche')
+      searchlink.href = document.referrer
+      searchlink.setAttribute("title", "Retour")
+    </script>
+{% endblock scriptsup %}

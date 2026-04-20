@@ -1,0 +1,18 @@
+<header>
+    <h1 class="mission-ouverture">{{ pageitem.data.title }} — {{ pageitem.data.plage }}</h1>
+    <div class="text-right">
+    {% if  pageitem.data.svg %}<img class="local deco" src="../Images/missionsvg/{{ pageitem.data.svg }}" alt="motif /">{% endif %}
+    </div>
+</header>
+
+<ul class="stele-list">
+    {% for stele in cats %}{% if stele.no_partie == pageitem.data.no_partie %}
+            <li id="stele-{{ stele.cat }}">
+                <a href="stele-{{ stele.cat }}.xhtml">
+                    <span class="stele-cat">{{ stele.cat }}.</span>
+                    {% if  stele.cis %}<span class="stele-cis">{{ stele.cis }},</span> {% endif %}
+                    {% if stele.num_inv %}<span class="stele-ao">{{ stele.num_inv }}</span>{% endif %}
+                </a>
+            </li>
+    {% endif %}{% endfor %}
+</ul>

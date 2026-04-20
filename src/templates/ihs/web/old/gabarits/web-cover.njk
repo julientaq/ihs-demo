@@ -1,0 +1,33 @@
+<main id="{{ pageitem.data.id | slugify }}" class="{{ type }} cover ">
+    <section class="couverture">
+        <img class="logo"
+             src="/images/{{ book.metadata.publishers[0].publisher_logo }}"
+             alt="{{ book.metadata.publishers[0].publisher_logo_alt }}" />
+        <img class="background"
+             src="{{ book.site.imageSourceUrl }}/{{ pageitem.data.heroImage }}"
+             alt="{{ pageitem.data.heroalt }}"
+             longdesc="{{ pageitem.data.long_desc }}"
+             oncontextmenu="return true;" />
+        <header>
+            <div class="a-la-fin">
+                <h1>{{ book.metadata.title | markdownifyInline | safe }}</h1>
+                <div>
+                    <img class="bookcover"
+                         src="{{ book.site.imageSourceUrl }}/bookcover.png"
+                         alt="La couverture" />
+                    <h2>{{ pageitem.data.subtitle | markdownifyInline | safe }}</h2>
+                    {% if book.metadata.author %}<p class="author">{{ book.metadata.author | markdownifyInline  | safe }}</p>{% endif %}
+                </div>
+            </div>
+        </header>
+        <div class="scroll-down"></div>
+    </section>
+    <section class="intro">
+        {{ pageitem.content | markdownify | safe }}
+        <p>
+            <a href="/tdm/">Table des matières</a>
+        </p>
+    </section>
+    {# {% include "../_partials/formats.njk" %} #}
+    {# {% include "../_partials/runningHeadCover.njk" %} #}
+</main>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>indexing tool</title>
+        <link rel="stylesheet" href="/css/{{ book.site.theme }}/print/print.css">
+        <style>.icon-retour {display: none;}</style>
+    </head>
+    <body>
+        <header>
+            <h1>{{ title }}</h1>
+            <p>{{ subtitle }}</p>
+        </header>
+        <section class="toc-wrapper">
+            <h1>Table of contents</h1>
+            <ul>
+                {% set folder = value %}
+                {% for item in collections.allContent %}
+                    {% if item.data.order != 0 %}
+                        <li>
+                            <a class="toc-folio" href="#{{ item.data.title | slugify }}">
+                                <span class="toc-chaptitle">{{ item.data.title }}</span>
+                            </a>
+                        </li>
+                    {% endif %}
+                {% endfor %}
+            </ul>
+        </section>
+        <section class="frontmatter">
+            {% for item in collections.frontmatter %}
+                {% if item.data.order != 0 %}
+                    <section id="{{ item.data.title | slugify }}">
+                        <h2 class="title">{{ item.data.title }}</h2>
+                        <div class="content">
+                            {{ item.templateContent | markdownify | addID(item.data.id) | updateBib(bibliography, item.data.id, item.url) | safe }}
+                        </div>
+                    </section>
+                {% endif %}
+            {% endfor %}
+        </section>
+        {% for item in collections.essai %}
+            <section id="{{ item.data.title | slugify }}" class="essay">
+                <h2 class="title">{{ item.data.title }}</h2>
+                <div class="content">
+                    {{ item.templateContent |markdownify |  addID(item.data.id) | updateBib(bibliography, item.data.id, item.url) | notePerChapters(item.data.id) | safe }}
+                </div>
+            </section>
+        {% endfor %}
+        {% for item in collections.bodymatter %}
+            <section id="{{ item.data.title | slugify }}" class="body">
+                <h2 class="title">{{ item.data.title }}</h2>
+                <div class="content">
+                    {{ item.templateContent | markdownify | addID(item.data.id) | updateBib(bibliography, item.data.id, item.url)| notePerChapters(item.data.id) | safe }}
+                </div>
+            </section>
+        {% endfor %}
+        {% for item in collections.notices %}
+            <section id="{{ item.data.title | slugify }}" class="notice">
+                <h2 class="title">{{ item.data.title }}</h2>
+                <div class="meta">
+                    {% for artefact in item.data.artefacts %}
+                        <h3>{{ artefact.title | markdownifyInline | safe }}</h3>
+                        {% include "./_partials/cat-meta.njk" %}
+                    {% endfor %}
+                </div>
+                {% for collFig in collections.cats %}
+                    {% set incoll = collFig.data.contextual_id | lower | replace(".", "") | replace(" ", "") | replace(" ", "") | trim %}
+                    {% set pageid = item.id | lower | replace(".", "") | replace(" ", "") | replace(" ", "") | trim %}
+                    {% if incoll == pageid %}
+                        <figure>
+                            {# <img src="/images/{{collFig.data.id}}_{{collFig.data.original_id}}.{{collFig.data.original_suffix}}"
+      alt="{{collFig.data.alt}}" /> #}
+                            <figcaption>
+                                {% if collFig.data.caption %}<p class="caption">{{ collFig.data.caption | markdownify | safe }}</p>{% endif %}
+                                {% if collFig.data.copyright %}<p class="copyright">{{ collFig.data.copyright | markdownify | safe }}</p>{% endif %}
+                            </figcaption>
+                        </figure>
+                    {% endif %}
+                {% endfor %}
+                <div class="content">
+                    {{ item.templateContent | markdownify | addID(item.data.id) | updateBib(bibliography, item.data.id, item.url) | notePerChapters(item.data.id)  |  safe }}
+                </div>
+            </section>
+        {% endfor %}
+        {% for item in collections.backmatter %}
+            <section id="bibliography" class="jsonList">
+                <dl>
+                    {% for ref in bibliography %}
+                        <dt>{{ ref.refAbr | safe }}</dt>
+                        <dd>
+                            {{ ref.refLong | markdownifyInline | safe }}
+                        </dd>
+                    {% endfor %}
+                </dl>
+            </section>
+        {% endfor %}
+        <script>
+      document.querySelectorAll('p, figure, li, figcaption').forEach(p => p.addEventListener("click", function() {
+        if(!p.id) {
+          console.log('no id for this element')
+          return
+        }
+        console.log('copied');
+        navigator.clipboard.writeText(p.id);
+      })
+      )
+        </script>
+    </body>
+</html>

@@ -1,0 +1,30 @@
+<section id="openSeaDragon-wrapper" class="hide showleft">
+    <div class="buttonList">
+        <div class="leftbit">
+            <button id='pushtop' title="Visionneuse plein écran">
+                {% include "icons/visio-pleinecran.njk" %}
+                <span class="text">Mettre la visionneuse en plein écran</span>
+            </button>
+            <button id="dsd-zoom-in" title="Zoom avant">
+                {% include "icons/visio-zoom.njk" %}
+                <span class="text">zoom avant</span>
+            </button>
+            <button id="dsd-zoom-out" title="Zoom arrière">
+                {% include "icons/visio-zoomback.njk" %}
+                <span class="text">zoom arrière</span>
+            </button>
+        </div>
+        <div class="middlebit">
+            <span>
+                <a title="Stèle précédente de la sélection"
+                   class="previousInZoom"
+                   href="">{% include "icons/visio-gauche.njk" %}</a>
+                <a title="Stèle suivante de la sélection" class="nextInZoom" href="#">{% include "icons/visio-droite.njk" %}</a>
+            </span>
+        </div>
+        <div class="rightbit">
+            <a href="#!" title="Fermer le volet de prévisualisation">{% include "icons/visio-close.njk" %}</a>
+        </div>
+    </div>
+    <div id="openSeaDragon"></div>
+</section>

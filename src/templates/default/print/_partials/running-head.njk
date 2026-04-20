@@ -1,0 +1,14 @@
+{% if pageitem.data.running %}
+    <p class="running">{{ pageitem.data.running | markdownifyInline | safe }}</p>
+{% elif pageitem.data.artefacts %}
+    <p class="running">
+        {{ pageitem.data.title }} |
+        {% for artefact in pageitem.data.artefacts %}
+            {{ artefact.title | markdownifyInline | safe }}
+            {% if not loop.last %};{% endif %}
+        {% endfor %}
+    </p>
+{% else %}
+    <p class="running">{{ pageitem.data.title }}</p>
+{% endif %}
+<p class="runningbooktitle">{{ book.metadata.title }}</p>

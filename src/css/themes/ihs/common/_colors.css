@@ -1,0 +1,14 @@
+/*this theme is made by {{author}} and under licence {{license}}*/
+
+/* // test */
+:root {
+  --color-white: white;
+  --color-main: #0055a5;
+  --color-background: var(--color-lightgrey);
+
+  --color-darkgrey: #cacaca;
+  --color-lightgrey: #fafafa;
+  --color-lightgreen: #f2faf2;
+  --color-lightblue: #f2f2fa;
+  --color-lightgreen: #f2faf2;
+}

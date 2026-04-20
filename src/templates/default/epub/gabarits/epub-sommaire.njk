@@ -1,0 +1,44 @@
+<nav epub:type="toc" id="page-list" role="doc-toc">
+    <h1>Table des matières</h1>
+
+    <ul class="toc-level-1">
+        {% for division in toc %}
+            {# Create a temporary array to store valid level-2 entries #}
+            {% set valid_items = [] %}
+            {# Loop through division items and collect valid ones #}
+            {% for item in division.items %}
+                {% set founditem = "" %}
+                {% for bookitem in collections.wholebook %}
+                    {% if bookitem.data.id == item.id %}
+                        {% set founditem = bookitem %}
+                    {% endif %}
+                {% endfor %}
+                {% if founditem.data.sorties and output and output in founditem.data.sorties %}
+                    {% set valid_items = (valid_items.push(founditem), valid_items) %}
+                {% endif %}
+            {% endfor %}
+            {# Only render the division if it has at least one valid item #}
+            {% if valid_items.length %}
+                <li id="{{ division.part | slugify }}">
+                    <ul class="toc-level-2">
+                        {% for founditem in valid_items %}
+                            <li class="toc-level-2">
+                                    <a href="./{{ founditem.data.id }}.xhtml">
+                                        {% if founditem.data.essainum %}<span class="number">{{ founditem.data.essainum }}.</span>{% endif %}
+                                        <span class="title">{{ founditem.data.title }}</span>
+                                        {% for artefact in founditem.data.artefacts %}
+                                            <span class="sommaire-artefact-title"> – {{ artefact.title | markdownifyInline | safe }}</span>
+                                        {% endfor %}
+                                
+                                {% if founditem.data.auteurstexte %}
+                                    <span class="authors"> – {{ founditem.data.auteurstexte | markdownifyInline | safe }}</span>
+                                {% endif %}
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </li>
+            {% endif %}
+        {% endfor %}
+    </ul>
+</ol>
+

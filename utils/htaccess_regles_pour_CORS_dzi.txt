@@ -1,0 +1,12 @@
+Options +Indexes
+AddType application/octet-stream dzi
+<IfModule mod_headers.c>
+    <FilesMatch "\.dzi$">
+      SetEnvIf Origin ":" IS_CORS
+      Header set Access-Control-Allow-Origin "https://louvre.louvre.zerlo.com" env=*IS_CORS*
+    </FilesMatch>
+
+    Header Set Access-Control-Allow-Origin "https://louvre.louvre.zerlo.com"
+    Header set Access-Control-Allow-Methods "GET,POST"
+    Header Set Access-Control-Request-Headers: "x-requested-with"
+</IfModule>

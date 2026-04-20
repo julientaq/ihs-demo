@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="{{ book.metadata.language }}">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>{{ pageitem.data.id }}</title>
+        <link rel="stylesheet" href="/css/{{ book.site.theme }}/print/print.css" />
+        <link rel="stylesheet"
+              href="/css/{{ book.site.theme }}/print/interface.css" />
+        <style>{% include "./_partials/pagedjs-folio.njk" %}</style>
+        {% include "./_partials/pagedjs-scripts.njk" %}
+    </head>
+    <body>
+        {% for pageitem in collections.wholebookprint %}
+            {% if pageitem.data.type == "front" %}
+                <section id="{{ pageitem.data.id }}"
+                         class="{{ pageitem.data.type }} {{ pageitem.data.class }} ord-{{ pageitem.data.order }}">
+                    <article>{{ pageitem.templateContent | markdownify | intralinks(collections, output) | safe }}</article>
+                </section>
+            {% endif %}
+        {% endfor %}
+        {# Version simple qui inclut tout : #}
+        {# <section id="toc">
+                <ul>
+                {% for pageitem in collections.wholebookprint %}
+                    <li><span>{{ pageitem.data.title }}</span>
+                        <a href="#{{ pageitem.data.id }}"></a>
+                    </li>
+                {% endfor %}
+                </ul>
+</section> #}
+        {# Version avec juste le body et le back  : #}
+        <section id="toc">
+            <h1>Table of content</h1>
+            {% for pageitem in collections.wholebookprint %}
+                {% if pageitem.data.type == "body" %}
+                    <ul class="toc-{{ pageitem.data.type }} toc-level-1">
+                        <li class="toc-element-level-1">
+                            <span>{{ pageitem.data.title }}</span>
+                            <a href="#{{ pageitem.data.id }}-h1"></a>
+                        </li>
+                        {{ pageitem.templateContent | toc({"tags": ["h1"]}) | safe }}
+                    </ul>
+                {% endif %}
+            {% endfor %}
+            {% for pageitem in collections.wholebookprint %}
+                {% if pageitem.data.type == "back" %}
+                    <ul class="toc-{{ pageitem.data.type }} toc-level-1">
+                        <li>
+                            <span>{{ pageitem.data.title }}</span>
+                            <a href="#{{ pageitem.data.id }}"></a>
+                        </li>
+                    </ul>
+                {% endif %}
+            {% endfor %}
+        </section>
+        {% for pageitem in collections.wholebookprint %}
+            {% if pageitem.data.type == "body" %}
+                <header>
+                    <h1 class="sectiontitle" id="{{ pageitem.data.id }}-h1">
+                        <span class="chapnumber">chapter {{ pageitem.data.chapnum }}</span>{{ pageitem.data.title }}
+                    </h1>
+                </header>
+                <section id="{{ pageitem.data.id }}"
+                         class="{{ pageitem.data.type }} {{ pageitem.data.class }} ord-{{ pageitem.data.order }}">
+                    {% if pageitem.data.title %}<p class="running">{{ pageitem.data.title | markdownifyInline | safe }}</p>{% endif %}
+                    <article>{{ pageitem.templateContent | markdownify | intralinks(collections, output) | safe }}</article>
+                </section>
+            {% endif %}
+        {% endfor %}
+        {% for pageitem in collections.wholebookprint %}
+            {% if pageitem.data.type == "back" %}
+                <header>
+                    <h1 class="sectiontitle" id="{{ pageitem.data.id }}-h1">{{ pageitem.data.title }}</h1>
+                </header>
+                <section id="{{ pageitem.data.id }}"
+                         class="{{ pageitem.data.type }} {{ pageitem.data.class }} ord-{{ pageitem.data.order }}">
+                    {% if pageitem.data.title %}<p class="running">{{ pageitem.data.title | markdownifyInline | safe }}</p>{% endif %}
+                    <article>{{ pageitem.templateContent | markdownify | intralinks(collections, output) | safe }}</article>
+                </section>
+            {% endif %}
+        {% endfor %}
+    </body>
+</html>

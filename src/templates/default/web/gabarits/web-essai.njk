@@ -1,0 +1,23 @@
+<main id="{{ pageitem.data.id | slugify }}" class="essai">
+    <section class="precontent">
+        <header>
+            <h1>
+                {% if pageitem.data.indexid %}<span class="number">{{ pageitem.data.essainum }}</span>{% endif %}
+                {{ pageitem.data.title }}
+            </h1>
+            <p class="subtitle">{{ pageitem.data.subtitle }}</p>
+            {% if auteurstexte %}<p class="authors">{{ pageitem.data.auteurstexte | markdownifyInline | safe }}</p>{% endif %}
+        </header>
+        <div class="subtoc">
+            {# <h3>{{ pageitem.data.title }}. {{ pageitem.data.subtitle }}</h3> #}
+            {{ pageitem.templateContent | addID(pageitem.data.id) |  toc(tags=['h2']) | safe }}
+        </div>
+    </section>
+    <article>
+        {{ pageitem.templateContent | externalLinks | updateBib(bibliography, pageitem.data.id) | notePerChapters(pageitem.data.id) |  addID(pageitem.data.id) |  noteWithoutBracket |  intralinks(collections, output)  | safe }}
+    </article>
+    {% include "../_partials/opensea.njk" %}
+    <script src="/js/openseadragon/openseadragon.min.js"></script>
+    <script src="/js/deepzoom.js"></script>
+    <script src="/js/screen-essai.js"></script>
+</main>

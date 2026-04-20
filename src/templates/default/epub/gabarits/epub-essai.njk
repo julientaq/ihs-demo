@@ -1,0 +1,13 @@
+<header>
+    <h1>
+        {% if pageitem.data.indexid %}<span class="number">{{ pageitem.data.essainum }}</span>{% endif %}
+        {{ pageitem.data.title }}
+    </h1>
+    {# <h1 class="subtitle">{{ pageitem.data.subtitle }}</h1> #}
+    {% if  pageitem.data.auteurstexte %}
+        <p class="author">{{ pageitem.data.auteurstexte | markdownifyInline | safe }}</p>
+    {% endif %}
+</header>
+<article>
+    {{ pageitem.templateContent | updateBib(bibliography, id) | addID(pageitem.data.id) |  intralinks(collections, output) |  noteWithoutBracket | safe }}
+</article>

@@ -1,0 +1,17 @@
+<header>
+    <h1>{{ pageitem.data.title }}</h1>
+</header>
+<article class="bibliocontent">{{ pageitem.templateContent | updateBib(bibliography, id) |  safe }}</article>
+{% for bib in bibliography %}
+    <section>
+        <dl>
+            {% for ref in bib.entries %}
+                <dt id="dt-{{ ref.refAbr | slugify }}">{{ ref.refAbr | markdownifyInline | safe }}</dt>
+                <dd id="dd-{{ ref.refAbr | slugify }}">
+                    {{ ref.refLong | markdownifyInline | externalLinks | safe }}
+                </dd>
+            {% endfor %}
+        </dl>
+    </section>
+{% endfor %}
+</article>

@@ -1,0 +1,15 @@
+<section class="nextPrev">
+    {#  go through the following collections, ordered by ordered #}
+    {#/* frontmatter */ #}
+    {% set previousPost = collections.frontmatter | getPreviousCollectionItem(page) %}
+    {% set nextPost = collections.frontmatter | getNextCollectionItem(page) %}
+    {# /* bodymatter */ #}
+    {# /* essai */#}
+    {# /* catalogue */#}
+    {# /* backmatter */#}
+    {% set previousPost = collections.notices | getPreviousCollectionItem(page) %}
+    {% set nextPost = collections.notices | getNextCollectionItem(page) %}
+    {% if previousPost %}Notice précédente: <a href="{{ previousPost.url }}">{{ previousPost.data.id }}</a>{% endif %}
+    {{ title }}
+    {% if nextPost %}Notice suivante: <a href="{{ nextPost.url }}">{{ nextPost.data.id }}</a>{% endif %}
+</section>

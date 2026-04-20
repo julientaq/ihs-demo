@@ -1,0 +1,14 @@
+<main class="home">
+    <div class="homelogo">
+        {% include "../../commons/_logo_6.njk" %}
+        <p class="sitetitle">{{ pageitem.data.site.title }}</p>
+    </div>
+    <section class="content">
+        <section class="toread" id="intro">
+            {{ pageitem.content | safe }}
+        </section>
+    </section>
+    {# <section id="menu"> #}
+    {#     {% include "../_partials/menu.njk" %} #}
+    {# </section> #}
+</main>

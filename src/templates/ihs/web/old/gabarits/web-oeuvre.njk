@@ -1,0 +1,19 @@
+<main>
+    <h1>Full sommaire</h1>
+    <ul class="nav">
+        {% for item in collections.allContent %}
+            <a href="{{ item.url }}">
+                <li class="{% if item.data.artefacts %} cat {% endif %}">
+                    {{ item.data.title }}
+                    {% if item.data.artefacts %}
+                        <ul>
+                            {% for artefact in item.data.artefacts %}
+                                <li class="artefact-title">{{ artefact.title | markdownifyInline | safe }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                </li>
+            </a>
+        {% endfor %}
+    </ul>
+</main>

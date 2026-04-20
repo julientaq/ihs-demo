@@ -1,0 +1,45 @@
+body:has(.home) {
+  > .topbar {
+    height: 100%;
+    nav {
+      margin: auto 0;
+      position: sticky;
+      top: 5em;
+
+      height: max-content;
+    }
+    .logo {
+      display: none;
+    }
+  }
+}
+
+.home {
+  main {
+    font-family: var(--font-title);
+    margin: auto;
+    margin-top: 12vh;
+    grid-template-columns: auto;
+    .content {
+      padding-right: 2ch;
+    }
+  }
+  #intro {
+    max-width: 40ch;
+    font-size: clamp(1.5em, calc(1em + 1vw), 3em);
+  }
+  .homelogo {
+    svg {
+      width: min(30%, 200px);
+      use {
+        stroke: var(--color-main);
+      }
+    }
+    .sitetitle {
+      font-family: compagnon;
+      font-weight: 500;
+      font-size: 1.5em;
+      margin-top: 0;
+    }
+  }
+}

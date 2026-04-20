@@ -1,0 +1,12 @@
+<header>
+    <h1>
+        <span class="number">{{ pageitem.data.essainum }}</span>
+        {{ pageitem.data.title }}
+    </h1>
+    <h1 class="subtitle">{{ pageitem.data.subtitle }}</h1>
+    <p class="author">{{ pageitem.data.auteurstexte | markdownifyInline | safe }}</p>
+</header>
+<article>
+    {{ pageitem.templateContent |  addID(pageitem.data.id) | noteWithoutBracket | intralinks(collections, output) | safe }}
+    {# updateBib(bibliography, pageitem.data.id) | #}
+</article>

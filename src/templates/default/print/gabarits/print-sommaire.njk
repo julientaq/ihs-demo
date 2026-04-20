@@ -1,0 +1,64 @@
+{% if pageitem.data.heroImage %}
+    {% for collFig in collections.figures %}
+        {% set incoll = collFig.data.id %}
+        {% set pageid = pageitem.data.heroImage %}
+        {% if incoll == pageid %}
+            <figure class="background" id="{{ pageid }}-{{ collFig.data.id | slugify }}">
+                <img src="{% if book.site.imageSourceUrl %}{{ book.site.imageSourceUrl }}/{% else %}/images/{% endif %}{{ collFig.data.id }}_{{ collFig.data.original_id }}.{{ collFig.data.original_suffix }}"
+                     alt="{{ collFig.data.alt }}" />
+            </figure>
+        {% endif %}
+    {% endfor %}
+{% endif %}
+<header>
+    <h1>{{ pageitem.data.title }}</h1>
+    {% if pageitem.data.subtitle %}<p>{{ pageitem.data.subtitle }}</p>{% endif %}
+</header>
+{#  get the pagenumber for each block   #}
+{# utilisons le css qu’on a mis en place folios.css #}
+<article>
+    <ul class="toc-level-1">
+        {# {%get the whole book content from the first entry of the collection%} #}
+        {% for division in toc %}
+            <li id="{{ division.part | slugify }}">
+                {# {% if division.title %}<h2>{{ division.title }}</h2>{% endif %} #}
+                <ul class="toc-level-2">
+                    {% for item in division.items %}
+                        {# get the item data #}
+                        {% set founditem = "" %}
+                        {% for bookitem in collections.wholebook %}
+                            {% if bookitem.data.id == item.id %}
+                                {% set founditem = bookitem %}
+                            {% endif %}
+                        {% endfor %}
+                        {# {{ output | log }} #}
+                        {# {{ founditem.data.id | log }} #}
+                        {# {{ founditem.data.sorties | log }} #}
+                        {% if founditem.data.sorties and output and output in founditem.data.sorties %}
+                            {% if founditem.data.notInToc and output in founditem.data.notInToc %}
+                            {% else %}
+                                <li class="toc-level-2">
+                                    <h3>
+                                        <a href="/{{ url }}">
+                                            {% if founditem.data.essainum %}<span class="number">{{ founditem.data.essainum }}.</span>{% endif %}
+                                            <span class="title">{{ founditem.data.title }}</span>
+                                            {% if founditem.data.auteurstexte %}
+                                                <span class="authors">{{ founditem.data.auteurstexte | markdownifyInline | safe }}</span>
+                                            {% endif %}
+                                            {% if founditem.data.type == "notice" %}
+                                                {% for artefact in founditem.data.artefacts %}
+                                                    <span class="artefact-title">{{ artefact.title | markdownifyInline | safe }}</span>
+                                                {% endfor %}
+                                            {% endif %}
+                                        </span></a>
+                                    </h3>
+                                    <p class="pagenumber">{{ item.startpage }}</p>
+                                </li>
+                            {% endif %}
+                        {% endif %}
+                    {% endfor %}
+                </ul>
+            </li>
+        {% endfor %}
+    </ul>
+</article>

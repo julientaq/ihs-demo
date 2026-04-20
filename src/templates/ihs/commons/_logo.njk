@@ -1,0 +1,49 @@
+<div class="logo">
+    <svg xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 500 178.571"
+        width="500"
+        height="178.571"
+        stroke="white"
+        stroke-width=".5"
+        fill="">
+        <defs>
+            <g id="complete">
+                <path id="line"
+                    d="M21.695 135.447h59.527l27.058-29.763v38.783l13.078-9.019h67.193l38.783-74.86-32.469 86.584 70.35-46.9-4.51 46.9 9.921-11.725h73.056l38.783-46.9 9.921 60.429-34.273 8.117 26.156-21.646h107.329"
+                    stroke-linecap="square" stroke-linejoin="bevel" />
+                <circle id="circle" r="8" cx="120" cy="80" />
+            </g>
+            <filter id="blur">
+                <feGaussianBlur stdDeviation="4" result="blur" />
+                <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                </feMerge>
+            </filter>
+        </defs>
+        <g
+            id="main" stroke-width="">
+            <use href="#line" y="5"></use>
+        <use href="#line" y="8"></use>
+        <use href="#line" y="12"></use>
+        <use
+                href="#line" y="16"></use>
+        <use href="#line" y="20"></use> {# <use id="line"
+                href="#line" /> #} {# <use id="dot" href="#circle" /> #} </g>
+        <g id="shadows">
+            <use href="#complete" x="2" y="2"></use>
+        </g>
+
+
+        <g id="animation"
+            transform="translate(5 5)" filter="url(#blur)"
+            stroke-dasharray="20 980" stroke-dashoffset="1000"> {# <use id="heartbeat" x="7" y="4"
+                href="#line" stroke-width="5" opacity=".3" stroke="red"> #} <animate
+                    attributeName="stroke-dashoffset" from="1000" to="0" dur="2s"
+                    repeatCount="indefinite" />
+            </use>
+        </g>
+
+
+    </svg>
+</div>

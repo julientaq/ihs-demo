@@ -1,0 +1,73 @@
+<main>
+    <header>
+        <h1>{{ pageitem.data.title }}</h1>
+        <p>{{ pageitem.data.subtitle }}</p>
+    </header>
+    <ul class="catalogue-list">
+        {% for notice in collections.notices %}
+            <li id="catlink-{{ notice.data.id }}"
+                class="noticenum-{{ notice.data.artefacts.length }}">
+                <a href="{{ outputUrlFolder }}/{{ notice.data.id }}/">
+                    <figure role="figure" aria-label="Lien vers la page {{ notice.data.title }}">
+                        {% for artefact in notice.data.artefacts %}
+                            {# ajouter les images dans la même figure #}
+                            {% if loop.length > 1 %}
+                                {# si y a deux oeuvre  #}
+                                {% for cat in collections.cats %}
+                                    {% set catid = cat.data.original_id | lower | replace(".", "") | replace(" ", "") | replace(" ", "") | trim %}
+                                    {% set noticeid = artefact.artefactid | lower | replace(".", "") | replace(" ", "") | replace(" ", "") | trim %}
+                                    {% if catid == noticeid %}
+                                        {# get the array with the remaning data #}
+                                        {# {% if artefact.artefactid and cat.data.original_id == artefact.artefactid and cat.data.detail != true %} #}
+                                        {# found the right id for the cat #}
+                                        {% if cat.data.detail != true %}
+                                            {% if cat.data.original_id %}
+                                                <img src="{{ imageSourceUrl }}/{{ cat.data.id }}_{{ cat.data.original_id }}.{{ cat.data.original_suffix }}"
+                                                     alt="{{ cat.data.alt }}" />
+                                            {% else %}
+                                                <img src="{{ imageSourceUrl }}/{{ cat.data.id }}_{{ cat.data.original_id }}_FANTOME.jpg"
+                                                     alt="{{ cat.data.alt }}" />
+                                            {% endif %}
+                                        {% endif %}
+                                    {% endif %}
+                                {% endfor %}
+                            {% elif loop.length == 1 %}
+                                {% for cat in collections.figures %}
+                                    {# get the array with the remaning data #}
+                                    {% set catid = cat.data.contextual_id | lower | replace(".", "") | replace(" ", "") | replace(" ", "") | trim %}
+                                    {% set noticeid = notice.data.id | lower | replace(".", "") | replace(" ", "") | replace(" ", "") | trim %}
+                                    {% if catid == noticeid %}
+                                        {% if  cat.data.detail != true %}
+                                            {# found the right id for the cat #}
+                                            {% if cat.data.original_id %}
+                                                <img {% if cat.data.detail %}class="detail"{% endif %}
+                                                     src="{{ book.site.imageSourceUrl }}/{{ cat.data.id }}_{{ cat.data.original_id }}.{{ cat.data.original_suffix }}"
+                                                     alt="{{ cat.data.alt }}" />
+                                            {% else %}
+                                                <img {% if cat.data.detail %}class="detail"{% endif %}
+                                                     src="{{ book.site.imageSourceUrl }}/{{ cat.data.id }}_{{ cat.data.original_id }}_FANTOME.{{ cat.data.original_suffix }}"
+                                                     alt="{{ cat.data.alt }}" />
+                                            {% endif %}
+                                        {% endif %}
+                                    {% endif %}
+                                {% endfor %}
+                            {% endif %}
+                        {% endfor %}
+                    </figure>
+                    <figcaption>
+                        <ul>
+                            <li>
+                                {% for artedata in notice.data.artefacts %}
+                                    <p class="catalogue-title">
+                                        <span class="catalogue-number">{{ notice.data.title | replace('Cat.', '') }} |</span>
+                                    <span class="catalogue-title-text" {{ artedata.title | markdownifyInline | safe }}</span>
+                                    <span class="catalogue-title-author">{{ artedata.author | markdownifyInline | safe }}, {{ artedata.inventaire | markdownifyInline | safe }}</span>
+                                </p>
+                            {% endfor %}
+                        </ul>
+                    </figcaption>
+                </a>
+            </li>
+        {% endfor %}
+    </ul>
+</main>

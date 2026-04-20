@@ -1,0 +1,53 @@
+<p>
+    Editer le contenu ici:  <a href="http://localhost:8080/admin/#/collections/oeuvres/entries/{{ id }}">EDIT</a>
+</p>
+<p>
+    <span class="meta">id</span><span class="result">{{ id }}</span>
+</p>
+<p>
+    <span class="meta">author</span><span class="result">{{ author }}</span>
+</p>
+<img src="{{ image }}" />
+<p>
+    <span class="meta">title</span><span class="result">{{ title }}</span>
+</p>
+<p>
+    <span class="meta">medium</span><span class="result">{{ medium }}</span>
+</p>
+<p class="dimension">
+    <span>dimension</span> <span class="result">{{ width }} × {{ height }} (l × h)</span>
+</p>
+<p>
+    <span class="meta">height</span><span class="result">{{ height }}</span>
+</p>
+<p>
+    <span class="meta">width</span><span class="result">{{ width }}</span>
+</p>
+<p>
+    <span class="meta">inventoryNumber</span><span class="result">{{ inventoryNumber }}</span>
+</p>
+<p>
+    <span class="meta">creationDate</span><span class="result">{{ creationDate }}</span>
+</p>
+<p>
+    <span class="meta">print ready</span><span>
+        {% if printok %}
+            OK
+        {% else %}
+            pas encore
+        {% endif %}
+    </span>
+</p>
+<p>
+    <span class="meta">screen ready</span><span>
+        {% if screenok %}
+            OK
+        {% else %}
+            pas encore
+        {% endif %}
+    </span>
+</p>
+{% set previousPost = collections.oeuvres | getPreviousCollectionItem(page) %}
+{% set nextPost = collections.oeuvres | getNextCollectionItem(page) %}
+{% if previousPost %}Notice précédente: <a href="{{ previousPost.url }}">{{ previousPost.data.title }}</a>{% endif %}
+{% if nextPost %}Notice suivante: <a href="{{ nextPost.url }}">{{ nextPost.data.title }}</a>{% endif %}

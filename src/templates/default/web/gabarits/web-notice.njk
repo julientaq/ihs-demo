@@ -1,0 +1,68 @@
+<main id="notice-{{ pageitem.data.id | slugify }}" class="body-notice">
+    <header>
+        <p class="cat-number">
+            <span>{{ pageitem.data.number }}</span>
+            {% for artefact in artefacts %}
+                {% if loop.length > 1 %}<span class="subnumber">{{ loop.index }}</span>{% endif %}
+            {% endfor %}
+        </p>
+        {% for artefact in pageitem.data.artefacts %}
+            <div class="artefact">
+                <h1 class="cat-metaname">
+                    {%- if loop.length > 1 -%}<span class='subnumber'>{{ loop.index }}</span>{%- endif -%}
+                    <span class="arterfact-title">{{ artefact.title | markdownifyInline | safe }}</span>
+                </h1>
+                <p class="cat-author">{{ pageitem.data.author | markdownifyInline | safe }}</p>
+            </div>
+        {% endfor %}
+    </header>
+    <aside class="cat-images">
+        {% for artefact in pageitem.data.artefacts %}
+            {% set incoll = "" %}
+            {% for collFig in collections.figures %}
+                {% if artefact.id == collFig.data.id %}
+                    {% set incoll = collFig %}
+                {% endif %}
+            {% endfor %}
+            <figure role="figure" aria-label="{{ incoll.data.alt }}">
+                {# <div class="buttons"></div> #}
+                <img data-deepzoomurl="{{ book.site.tilesSourceUrl }}/{{ incoll.data.id }}"
+                     id="{{ incoll.data.id }}"
+                     src="{% if book.site.imageSourceUrl %}{{ book.site.imageSourceUrl }}/{% else %}/images/{% endif %}{{ incoll.data.id }}_{{ incoll.data.original_id }}.{{ incoll.data.original_suffix }}"
+                     alt="{{ incoll.data.alt }}"
+                     {% if incoll.data.long_desc %}longdesc="#longdesc-{{ incoll.data.id | slugify }}"{% endif %}
+                     oncontextmenu="return true;" />
+                {% if incoll.data.long_desc %}
+                    <p id="longdesc-{{ incoll.data.id | slugify }}" class="longdesc-only">
+                        {{ incoll.data.long_desc | markdownifyInline | safe }}
+                    </p>
+                {% endif %}
+                <p class="credit">
+                    <span class="namecreditphoto">
+                        {% if incoll.data.creditnumerique %}
+                            {{ incoll.data.creditnumerique }}
+                        {% else %}
+                            {{ incoll.data.credit }}
+                        {% endif %}
+                    </span>
+                    {% if incoll.data.download == "yes" %}
+                        – <a href="{{ book.site.utils.imageDownloadUrl }}/downloads/{{ incoll.data.id | slugify }}.{{ incoll.data.original_suffix }}">Télécharger l’image</a>
+                    {% endif %}
+                </p>
+            </figure>
+        {% endfor %}
+    </aside>
+    <section class="content cat">
+        {% for artefact in pageitem.data.artefacts %}
+            {% include "../_partials/cat-meta.njk" %}
+        {% endfor %}
+        {# screen #}
+        {% set urlbase = "/" | url %}
+        {{ pageitem.templateContent  | techniqueSummary | updateBib(bibliography, id, page.url) | addID(pageitem.data.id) | notePerChapters(pageitem.data.id) | noteWithoutBracket | intralinks(collections, output) | safe }}
+    </section>
+    {% include "../_partials/opensea.njk" %}
+</main>
+{# do #}
+<script src="/js/notices.js"></script>
+<script src="/js/openseadragon/openseadragon.min.js"></script>
+<script src="/js/deepzoom.js"></script>

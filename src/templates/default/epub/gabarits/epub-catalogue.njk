@@ -1,0 +1,47 @@
+<header>
+    {% for artefact in pageitem.data.artefacts %}
+        <div class="artefact">
+            <p class='cat-author'>{{ artefact.author }}</p>
+            <h1>
+                <span class="cat-number">{{ pageitem.data.title | replace('Cat. ', '') }}
+                    {% if loop.length > 1 %}<span class="cat-number-sub">{{ loop.index }}</span>{% endif %}
+                </span>
+                <span class="cat-metaname">{{ artefact.title | markdownifyInline | safe }}</span>
+            </h1>
+        </div>
+    {% endfor %}
+</header>
+{% for collFig in collections.cats %}
+    {% set incoll = collFig.data.contextual_id | lower | replace(".", "") | replace(" ", "") | replace(" ", "") | trim %}
+    {% set pageid = pageitem.data.id | lower | replace(".", "") | replace(" ", "") | replace(" ", "") | trim %}
+    {% if incoll == pageid %}{% endif %}
+{% endfor %}
+<aside class="cat-images">
+    {% for collFig in collections.cats %}
+        {% set incoll = collFig.data.contextual_id | lower | replace(".", "") | replace(" ", "") | replace(" ", "") | trim %}
+        {% set pageid = pageitem.data.id | lower | replace(".", "") | replace(" ", "") | replace(" ", "") | trim %}
+        {% if incoll == pageid %}
+            <figure id="{{ pageid }}-{{ collFig.data.id | slugify }}">
+                <img src="{% if book.site.imageSourceUrl %}{{ book.site.imageSourceUrl }}/{% else %}/images/{% endif %}{{ collFig.data.id }}_{{ collFig.data.original_id }}.{{ collFig.data.original_suffix }}"
+                     alt="{{ collFig.data.alt }}" />
+                <figcaption></figcaption>
+            </figure>
+        {% endif %}
+    {% endfor %}
+</aside>
+<article class="content cat">
+    {% for artefact in pageitem.data.artefacts %}
+        <aside class="meta">
+            {% if pageitem.data.artefacts.length > 1 %}
+                {% if artefact.view %}<span class="notice-vue-num">Vue {{ artefact.view }}:</span>{% endif %}
+                <h2>{{ artefact.title | markdownifyInline | safe }}</h2>
+            {% endif %}
+            {% if artefact.medium %}<p>{{ artefact.medium | markdownifyInline | safe }}</p>{% endif %}
+            {% if artefact.dimension %}<p>{{ artefact.dimension | markdownifyInline| safe }}</p>{% endif %}
+            {% if artefact.inventaire %}<p>{{ artefact.inventaire | markdownifyInline | safe }}</p>{% endif %}
+            {% if artefact.samedate %}<p>{{ artefact.samedate | markdownifyInline | safe }}</p>{% endif %}
+            {% if artefact.inscription %}<p>{{ artefact.inscription | markdownifyInline | safe }}</p>{% endif %}
+        </aside>
+    {% endfor %}
+    {{ pageitem.templateContent | addID(pageitem.data.id) | noteWithoutBracket | replace("about:blank", "") | safe }}
+</article>

@@ -1,0 +1,11 @@
+  <header>
+      <h1>{{pageitem.data.title}}</h1>
+      {% if pageitem.data.subtitle %}
+        <p class="subtitle">{{pageitem.data.subtitle}}</p> 
+      {% endif %}
+  </header>
+
+  <article>
+      {{pageitem.templateContent | markdownify |  addID(pageitem.data.id, false) | replace("about:blank", "") | safe}}
+  </article>
+

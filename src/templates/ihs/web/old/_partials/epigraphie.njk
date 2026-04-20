@@ -1,0 +1,61 @@
+{% for type in epigraphique %}
+    <section class="part">
+        <h2 id="{{ type.type | slugify }}">{{ type.type }}</h2>
+        <div class="index-content">
+            {% for epigraphie in type.epigraphies %}
+                <h3 id="{{ epigraphie.text | slugify }}">{{ epigraphie.text }}</h3>
+                <p class="epigraphie-list" id="{{ epigraphie.text | slugify }}-content">
+                    {% set disordered = [] %}
+                    {% for item in epigraphie.steles %}
+                        {% set steleid = item | replace(r/(IDAO|IDSH|IDIHAT)(\d*).*/g,"$1$2") %}
+                        {% set steleplus = item | replace(r/(IDAO|IDSH|IDIHAT)(\d*)(.*)/g,"$3") %}
+                        {% if "bis" in steleplus %}
+                            {% set steleid = steleid + "bis" %}
+                        {% endif %}
+                        {% set outerloop = loop.last %}
+                        {% for foundstele in cats | where("id", steleid) %}
+                            {% set disordered = disordered.concat({cat: foundstele.cat, steleplus: steleplus, steleid: steleid}) %}
+                            {# <a data-cat={{ foundstele.cat }} class="lien-epigraphique" href="/catalogue/{{ foundstele.cat }}/">Cat. {{ foundstele.cat }}{{ steleplus }}</a> #}
+                            {# {%- if not outerloop %}{{ "," }} #}
+                            {# {%- else %} #}
+                            {# {{- "." }} #}
+                            {# {% endif %} #}
+                        {% endfor %}
+                    {% endfor %}
+                    {%- for object in disordered | dataSortBy("cat") -%}
+                        <a data-cat={{ object.cat }} data-steleid="{{ object.steleid }}" class="lien-epigraphique" href="/catalogue/{{ object.cat }}/">cat. {{ object.cat -}}
+                            {%- if object.steleplus -%}{{- object.steleplus | replace('bis', '') -}}{%- endif -%}</a>{%- if not loop.last -%}{{ ", " }}{%- else -%}{{ ". " }}
+                            {% endif %}
+                        {% endfor %}
+                    </p>
+                {% endfor %}
+            </div>
+        </section>
+    {% endfor %}
+    {##}
+    {# {% for type in epigraphique  %} #}
+    {#     <article> #}
+    {#         <h2 id="{{ type.type | slugify }}">{{ type.type }}</h2> #}
+    {#         {% for epigraphie in type.epigraphies  %} #}
+    {#             <h3 id="{{ epigraphie.text | slugify }}">{{ epigraphie.text }}</h3> #}
+    {#             <p class="epigraphie-list"> #}
+    {#                 {% set steleslist = [] %} #}
+    {#                 {% for item in epigraphie.steles %} #}
+    {#                     {% set catstele %} #}
+    {#                     {% set steleid = item | replace(r/(IDAO|IDSH|IDIHAT)(\d*).*/g,"$1$2") %} #}
+    {#                     {% set steleplus = item | replace(r/(IDAO|IDSH|IDIHAT)(\d*)(.*)/g,"$3") %} #}
+    {#                     {% for foundstele in cats | where("id", steleid) %} #}
+    {#                         {% set catstele.push({id: steleid, steleplus:steleplus, cat: foundstele.cat}) %} #}
+    {#                         {{ catstele | log }} #}
+    {#                     {% endfor %} #}
+    {#                     {% for itemfound in stelelist  %} #}
+    {#                         <a class="lien-epigraphique" href="/catalogue/{{ itemfound.cat }}/">cat. {{ itemfound.cat }}{{ itemfound.steleplus }}</a> #}
+    {#                         {%- if not loop.last %}{{ "," }} #}
+    {#                         {%- else %}{{- "." }} #}
+    {#                         {% endif %} #}
+    {#                     {% endfor %} #}
+    {#                 {% endfor %} #}
+    {#             </p> #}
+    {#         {% endfor %} #}
+    {#     </article> #}
+    {# {% endfor %} #}

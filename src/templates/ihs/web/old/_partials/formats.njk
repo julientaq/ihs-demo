@@ -1,0 +1,35 @@
+<div id="formats">
+    <a href="#!"
+       title="Fermer le paneau de téléchargement"
+       class="closeSommaire">where</a>
+    <menu class="over">
+        <li>
+            <a href="#!" title="Fermer la fenêtre">{% include "./icons/icone-format-live.njk" %}</a>
+        </li>
+    </menu>
+    <div class="formats-content">
+        <a href="#!"
+           style="width: 100%;
+                  text-align: right;
+                  display: block"
+           title="Fermer la fenêtre">×</a>
+        <section class="formats-titre">
+            <h1>{{ book.metadata.title }}</h1>
+            <p>{{ book.metadata.subtitle }}</p>
+        </section>
+        <div class="formats-texte">
+            <p>Obtenir cet ouvrage au format&nbsp;:</p>
+            <ul>
+                <li>
+                    <a href="{{ book.metadata.format[2].url }}">PDF</a>
+                </li>
+                <li>
+                    <a href="{{ book.metadata.format[1].url }}">EPUB</a>
+                </li>
+                <li>
+                    <a href="{{ book.metadata.format[0].printer.url }}" target="_blank">Imprimé</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>

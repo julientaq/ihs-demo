@@ -1,0 +1,50 @@
+<nav class="nextPrevEnd">
+    {% set previousPost = collections.wholebook | getPreviousCollectionItem(page) %}
+    {% set nextPost = collections.wholebook | getNextCollectionItem(page) %}
+    {% if previousPost %}
+        <p class="previous">
+            <a title="Précédent" href="{{ previousPost.url }}">
+                {% if previousPost.data.type == "notice" %}
+                    {% if previousPost.data.author %}
+                        <span class="next-author">{{ previousPost.data.author | markdownifyInline | safe }}</span>
+                    {% endif %}
+                    <span class="cat-number">{{ previousPost.data.title | replace('Cat. ', '') }}</span>
+                    {% for artefact in previousPost.data.artefacts %}
+                        <span class="cat-metaname">{{ artefact.title | markdownifyInline | safe }}</span>
+                    {% endfor %}
+                {% else %}
+                    {% if previousPost.data.author %}
+                        <span class="next-author">{{ previousPost.data.author | markdownifyInline | safe }}</span>
+                    {% endif %}
+                    <span class="next-title">{{ previousPost.data.title | markdownifyInline | safe }}</span>.
+                    {% if previousPost.data.subtitle %}
+                        <span class="next-subtitle">{{ previousPost.data.subtitle | markdownifyInline | safe }}</span>
+                    {% endif %}
+                {% endif %}
+            </a>
+        </p>
+    {% endif %}
+    {% if nextPost %}
+        <p class="next">
+            <a title="Suivant" href="{{ nextPost.url }}">
+                {% if nextPost.data.type == "notice" %}
+                    {% if nextPost.data.author %}
+                        <span class="next-author">{{ nextPost.data.author | markdownifyInline | safe }}</span>
+                    {% endif %}
+                    <span class="cat-number">{{ nextPost.data.title | replace('Cat. ', '') }}</span>
+                    {% for artefact in nextPost.data.artefacts %}
+                        <span class="cat-metaname">{{ artefact.title | markdownifyInline | safe }}</span>
+                    {% endfor %}
+                {% else %}
+                    {% if nextPost.data.author %}
+                        <span class="next-author">{{ nextPost.data.author | markdownifyInline | safe }}</span>
+                    {% endif %}
+                    <span class="next-title">{{ nextPost.data.title | markdownifyInline | safe }}</span>.
+                    {% if nextPost.data.subtitle %}
+                        <span class="next-subtitle">{{ nextPost.data.subtitle | markdownifyInline | safe }}</span>
+                    {% endif %}
+                {% endif %}
+            </a>
+        </p>
+    {% endif %}
+</nav>

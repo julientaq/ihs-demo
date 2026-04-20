@@ -1,0 +1,85 @@
+<footer>
+    <div class="groupe-page">
+        <p class="citerCettePage">
+            Citer cette page&nbsp;:
+            <br />
+            {% if author !=  "louvre" %}
+                {%- if auteurstexte -%}
+                    {%- if auteurstexte.split(",").length == 1 -%}
+                        {{- auteurstexte | markdownifyInline | safe -}},
+                    {%- else -%}
+                        {%- for localauthor in auteurstexte.split(",") -%}
+                            {%- if loop.first -%}
+                                {{- localauthor | markdownifyInline | safe -}}
+                            {%- elif not loop.first and not loop.last -%}
+                                {{- ", "-}} {{- localauthor | markdownifyInline | safe -}}
+                            {%- elif loop.last -%}
+                                {{- " et " -}}{{- localauthor | markdownifyInline | safe -}}{{- ", " -}}
+                            {%- endif -%}
+                        {% endfor %}
+                    {% endif %}
+                {% elif author and author != "louvre" %}
+                    {{ author | markdownifyInline | safe }},
+                {% endif %}
+            {% endif %}
+            {% if pageitem.data.type != "cover" %}
+                {{- "«&nbsp;" | safe -}}{%- include "./currentPageTitle.njk" -%}{{- "&nbsp;», in " | safe -}}
+            {% endif %}
+            {{ book.metadata.author }} (dir.),
+            <em>{{ book.metadata.title }}. {{ book.metadata.subtitle }}</em>, Paris, musée du Louvre éditions, {{ book.metadata.publication_year }}<span class="daytoday">, consulté le&nbsp;jj/mm/aaaa</span>
+            (<a href="{{ book.metadata.format[3].url }}{{ page.url }}">{{ book.metadata.format[3].url }}{{ page.url }}</a>).
+        </p>
+    </div>
+    <!-- fin groupe-page -->
+    <div class="groupe-livre">
+        <div>
+            <p class="doi">
+                DOI&nbsp;:
+                <a target="_blank"
+                   href="https://doi.org/{{ book.metadata.format[3].identifiers.doi }}">{{ book.metadata.format[3].identifiers.doi }}</a>
+            </p>
+            <p>
+                <a href="/colophon/#Citer-cet-ouvrage">Citer cet ouvrage</a>
+            </p>
+        </div>
+        <div>
+            <p>
+                Obtenir cet ouvrage&nbsp;:
+                <br />
+                aux formats
+                <a href="{{ book.metadata.format[2].url }}">PDF</a>,
+                <a href="{{ book.metadata.format[1].url }}">EPUB</a>, ou
+                <a href="{{ book.metadata.format[0].printer.url }}" target="_blank">imprimé</a>.
+            </p>
+        </div>
+        <div>
+            <p>
+                <a href="/colophon">À propos</a>
+            </p>
+            <p>
+                <a href="/credits/">Crédits photographiques</a>
+            </p>
+            <p class="license">© {{ book.metadata.publication_year }} {{ book.metadata.publishers[0].publisher_name }}</p>
+        </div>
+        <div>
+            <p>
+                <a href="/cookies/">Cookies</a>
+            </p>
+            <p>
+                <a href="https://livres.louvre.fr/cgu/">Conditions générales d’utilisation</a>
+            </p>
+        </div>
+    </div>
+    <!-- fin groupe-livre -->
+    <div class="groupe-site">
+        <div>
+            <a target="_blank" href="{{ book.metadata.publishers[0].publisher_url }}">
+                <img class="endlogo"
+                     src="/images/{{ book.metadata.publishers[0].publisher_logo }}"
+                     title="Aller sur le site Velour"
+                     alt="Logo Velour">
+            </a>
+        </div>
+    </div>
+    <!-- fin groupe-site -->
+</footer>

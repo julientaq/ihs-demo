@@ -1,0 +1,36 @@
+.logo {
+  width: max-content;
+  font-family: compagnon;
+  align-items: center;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  position: relative;
+  font-weight: 500;
+  margin: 0;
+
+  svg {
+    width: 100%;
+    display: block;
+    margin: auto;
+    > * {
+      stroke: currentColor;
+    }
+    #dot {
+      fill: currentColor;
+    }
+    #words {
+      stroke-width: 8;
+    }
+    #line {
+      stroke-width: 4;
+    }
+  }
+  p {
+    margin: 0;
+    margin-top: 0.5em;
+    position: relative;
+    padding: 0.2em 2ch 0.5em;
+    text-align: center;
+  }
+}

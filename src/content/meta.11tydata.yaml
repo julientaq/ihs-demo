@@ -1,0 +1,36 @@
+# metadata shared by all the folder belonging to content
+
+site:
+  # theme is for the css
+  theme: "ihs"
+  # template is for the html
+  template: "ihs"
+  lang:
+    - fr
+    - en
+  title: "Institute for Human Sciences"
+  subtitle: ""
+  authors: "autors of the site? publisher ? editors?"
+  creators:
+    - chosen_name: "nina simone"
+      lastname: "Simone"
+      firstname: "Nina"
+      initials: SN
+      affiliation: "whatever"
+      role: "aut"
+
+    #titre de la collection à laquelle appartient le livre
+  collection:
+    collection_title:
+    collection_issn:
+    #date de publication (sous la forme YYYY-MM-DD)
+    publication_date: "2025-10-30"
+    publication_year: "2025"
+    #nom des éditeurs (cas de co-édition, ou d’édition par un seul éditeur)
+    publishers:
+      #répéter autant que nécessaire
+      - publisher_name: "Velour éditions"
+        publisher_url: "https://velour.page"
+        publisher_logo: "logo_velour-black.png"
+        publisher_logo2: "logo_velour-white.png"
+        publisher_logo_alt: "logo de Velour"

@@ -1,0 +1,23 @@
+<main id="sommairefull">
+    {% if pageitem.data.heroImage %}
+        {% for collFig in collections.figures %}
+            {% set incoll = collFig.data.id %}
+            {% set pageid = pageitem.data.heroImage %}
+            {% if incoll == pageid %}
+                <figure class="image-hero hero"
+                        role="figure"
+                        aria-label="{{ collFig.data.caption }}">
+                    <img class="background"
+                         src="{% if site.imageSourceUrl %}{{ site.imageSourceUrl }}/{% else %}/images/{% endif %}{{ collFig.data.id }}_{{ collFig.data.original_id }}.{{ collFig.data.original_suffix }}"
+                         alt="{{ collFig.data.caption }}"
+                         oncontextmenu="return true;" />
+                </figure>
+            {% endif %}
+        {% endfor %}
+    {% endif %}
+    <section>
+        <h1>{{ book.metadata.title }}</h1>
+        <h2>{{ book.metadata.subtitle }}</h2>
+        {% include "../../modules/sommaire.njk" %}
+    </section>
+</main>

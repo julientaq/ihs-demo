@@ -1,0 +1,49 @@
+<main>
+    <header>
+        <h1>
+            {% if pageitem.data.titlesommaire %}
+                <span class="surtitre">Tables de concordance</span>{{ pageitem.data.titlesommaire | markdownifyInline | safe }}
+            {% endif %}
+        </h1>
+        <div class="intro">{{ pageitem.templateContent | safe }}</div>
+    </header>
+    <article class="content">
+        <div class="table-container"
+             id="table-{{ pageitem.data.title | slugify }}">
+            <table>
+                <thead>
+                    <tr>
+                        {% for column in pageitem.dat.table %}<th id="{{ column.var }}">{{ column.header }}</th>{% endfor %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for stele in cats %}
+                        {% if stele[subset.var] == subset.value %}
+                            <tr id="stele-{{ stele.id }}">
+                                {% for metainword in catsword | where("id", stele.id) %}
+                                    {% for column in table %}
+                                        {% if column.var == "historique" %}
+                                            <td class="{{ column.var }}">{{ stele[column.var] | markdownifyInline | safe }}</td>
+                                        {% elseif column.var == "cat" %}
+                                            <td class="{{ column.var }}">
+                                                {% if stele[column.var] %}
+                                                    <a href="/catalogue/{{ stele.cat }}" data-steleid="stele-{{ stele.id }}"><span class="cat-word">Cat.</span>&#x202F;{{ stele[column.var] }}</a>
+                                                {% endif %}
+                                            </td>
+                                        {% else %}
+                                            <td class="{{ column.var }}">
+                                                {% if stele[column.var] %}
+                                                    <a href="/catalogue/{{ stele.cat }}" data-steleid="stele-{{ stele.id }}">{{ stele[column.var] | markdownifyInline | safe }}</a>
+                                                {% endif %}
+                                            </td>
+                                        {% endif %}
+                                    {% endfor %}
+                                {% endfor %}
+                            </tr>
+                        {% endif %}
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </article>
+</main>

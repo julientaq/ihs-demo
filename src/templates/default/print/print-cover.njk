@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="{{ book.metadata.language }}">
+    <head>
+        <meta charset="utf-8">
+        <title>{{ book.metadata.title }}</title>
+        <meta content="width=device-width, initial-scale=1" name="viewport">
+        <link href="/css/{{ book.site.theme }}/cover/cover-print.css"
+              media="all"
+              rel="stylesheet"
+              type="text/css">
+        <script src="/js/ragadjust.js"></script>
+    </head>
+    <body class="hyphenate cover" lang="{{ book.metadata.language }}">
+        <div class="paper">
+            <div class="spread">
+                <div class="front-cover">
+                    <h1 class="title">{{ book.metadata.title }}</h1>
+                    <h2 class="subtitle">{{ book.metadata.subtitle }}</h2>
+                    <div class="front-author">{{ book.metadata.author }}</div>
+                    <div class="img-main">
+                        <img src="{% if book.site.imageSourceUrl %}{{ book.site.imageSourceUrl }}/{% else %}/images/{% endif %}{{ pageitem.data.heroImage }}" />
+                    </div>
+                    <div class="front-publisher">
+                        <img class="logo"
+                             src="/images/{{ book.metadata.publishers[0].publisher_logo }}"
+                             alt="{{ book.metadata.publishers[0].publisher_logo_alt }}" />
+                    </div>
+                </div>
+                <!-- ending front-cover-->
+                <div class="spine">
+                    <div class="background"></div>
+                    <div class="spine-title">
+                        <h1>{{ book.metadata.title }}</h1>
+                        <h2 class="subtitle">{{ book.metadata.subtitle }}</h2>
+                    </div>
+                    <div class="spine-publisher">
+                        <img class="logo"
+                             src="/images/{{ book.metadata.publishers[0].publisher_logo }}"
+                             alt="{{ book.metadata.publishers[0].publisher_logo_alt }}" />
+                    </div>
+                </div>
+                <!-- ending spine-->
+                <div class="back-cover">
+                    <div class="back-meta">
+                        <h1 class="back-title">{{ book.metadata.title }}</h1>
+                        <h2 class="back-subtitle">{{ book.metadata.subtitle }}</h2>
+                        <p class="back-author">{{ book.metadata.author }}</p>
+                    </div>
+                    <div class="back-main">{{ pageitem.content | markdownify | safe }}</div>
+                    <div class="back-utils">
+                        <div class="back-barcode-text">{{ book.metadata.format[0].identifiers.ean }}</div>
+                        <div class="back-price-printer">{{ book.metadata.format[0].price.numeric_price }} €</div>
+                        <div class="back-ISBN">ISBN {{ book.metadata.format[0].identifiers.isbn }}</div>
+                    </div>
+                    <div class="mention-image">{{ pageitem.data.imageCaption | markdownify | safe }}</div>
+                    <div class="back-collection"></div>
+                    <div class="back-publisher"></div>
+                </div>
+                <!-- ending back-cover-->
+            </div>
+            <!-- ending spread-->
+        </div>
+        <script>ragadjust('p', 'small-words');</script>
+    </body>
+</html>

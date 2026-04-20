@@ -1,0 +1,56 @@
+{# <div class="searchUI"> #}
+{# <button class="openSearch"> #}
+{#     <span class="icon"> #}
+{#         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> #}
+{#             <circle cx="11" cy="11" r="8"></circle> #}
+{#             <line x1="21" y1="21" x2="16.65" y2="16.65"></line> #}
+{#         </svg> #}
+{#     </span> #}
+{#     <span class="label">search</span> #}
+{# </button> #}
+{# <div class="links"> #}
+{#     {% if layout == 'bookchapter.njk' %} #}
+{##}
+{#         <button id="showSearch">in this chapter</button> #}
+{#     {% endif %} #}
+{##}
+{#     <a href="/books/{{folder}}/search/index.html">in the handbook</a> #}
+{# </div> #}
+{##}
+{# <div class="searchbox" draggable="true"> #}
+{#         <h2>search for any word in the book</h2> #}
+{#         <div class="searchButtons"> #}
+{#             <input id="search" type="text"/> #}
+{#             <button id="searchIcon"> #}
+{#                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> #}
+{#                     <circle cx="11" cy="11" r="8"></circle> #}
+{#                     <line x1="21" y1="21" x2="16.65" y2="16.65"></line> #}
+{#                 </svg> #}
+{#             </button> #}
+{#         </div> #}
+{#         <div class="andor"> #}
+{#             <input type="radio" id="and" name="andor" value="and"> #}
+{#             <label for="and">and</label> #}
+{#             <input type="radio" id="or" name="andor" value="or"> #}
+{#             <label for="or">or</label> #}
+{#         </div> #}
+{#         <div class="previousSearch"> #}
+{#             <button class="clearPrevious">clear previous queries</button> #}
+{#         </div> #}
+{#     </div> #}
+{# </div> #}
+<a src="/search/index.html">
+    <svg class="button-move"
+         xmlns="http://www.w3.org/2000/svg"
+         width="24"
+         height="24"
+         viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="2"
+         stroke-linecap="round"
+         stroke-linejoin="round">
+        <path d="M5.2 9l-3 3 3 3M9 5.2l3-3 3 3M15 18.9l-3 3-3-3M18.9 9l3 3-3 3M3.3 12h17.4M12 3.2v17.6"/>
+    </svg>
+    <span class="label">Recherche plein texte</span>
+</a>

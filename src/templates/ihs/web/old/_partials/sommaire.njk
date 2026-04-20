@@ -1,0 +1,19 @@
+<menu class="over">
+    <li>
+        <a href="#!" title="Fermer le sommaire">Sommaire</a>
+    </li>
+</menu>
+<nav class="sommaire">
+    <a href="#!"
+       style="width: 100%;
+              text-align: right;
+              display: block"
+       title="Fermer le sommaire">×</a>
+    <section class="toc-header">
+        <a href="/">
+            <h1>{{ book.metadata.title }}</h1>
+            <p>{{ book.metadata.subtitle }}</p>
+        </a>
+    </section>
+    {% include "../../modules/sommaire.njk" %}
+</nav>

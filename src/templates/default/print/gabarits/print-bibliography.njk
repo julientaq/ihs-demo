@@ -1,0 +1,36 @@
+<header>
+    <h1>{{ pageitem.data.title }}</h1>
+</header>
+{# <dl>
+{% for ref in bibliography %}
+    <dt id="dt-{{ref.refAbr | slugify}}">{{ref.refAbr | markdownifyInline | safe}}</dt>
+    <dd id="dd-{{ref.refAbr | slugify}}">{{ref.refLong | markdownifyInline | safe}}</dd>
+{% endfor %}
+</dl>  #}
+<article>
+    <section class="preamble">
+        {{ pageitem.templateContent | markdownify | externalLinks | safe }}
+    </section>
+    {% for bib in bibliography %}
+        <section>
+            {% for ref in bib.entries %}
+                <details>
+                    <summary id="dt-{{ ref.refAbr | slugify }}">{{ ref.refAbr | markdownifyInline | safe }}</summary>
+                    <span id="dd-{{ ref.refAbr | slugify }}">{{ ref.refLong | markdownifyInline | externalLinks | safe }}</span>
+                </details>
+            {% endfor %}
+        </section>
+    {% endfor %}
+</article>
+{% for otherpageitem in collections.allContentPrint %}
+    {% if otherpageitem.data.title == "Archives" %}
+        <header class="insert">
+            <h2>{{ otherpageitem.data.title }}</h2>
+        </header>
+        <article>
+            <section class="archives">
+                {{ otherpageitem.templateContent | markdownify | externalLinks |  safe }}
+            </section>
+        </article>
+    {% endif %}
+{% endfor %}

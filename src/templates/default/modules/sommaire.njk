@@ -1,0 +1,38 @@
+<ul class="toc-level-1">
+    {# {%get the whole book content from the first entry of the collection%} #}
+    {% for division in toc %}
+        <li id="{{ division.part | slugify }}">
+            {# {% if division.title %}<h2>{{ division.title }}</h2>{% endif %} #}
+            <ul class="toc-level-2">
+                {% for item in division.items %}
+                    {# get the item data #}
+                    {% set founditem = "" %}
+                    {% for bookitem in collections.wholebook %}
+                        {% if bookitem.data.id == item.id %}
+                            {% set founditem = bookitem %}
+                        {% endif %}
+                    {% endfor %}
+                    {# {{ output | log }} #}
+                    {# {{ founditem.data.id | log }} #}
+                    {# {{ founditem.data.sorties | log }} #}
+                    {% if founditem.data.sorties and output and output in founditem.data.sorties %}
+                        <li class="toc-level-2">
+                            <h3>
+                                <a href="{{ outputUrlFolder }}/{{ item.id }}">
+                                    {% if founditem.data.essainum %}<span class="number">{{ founditem.data.essainum }}.</span>{% endif %}
+                                    <span class="title">{{ founditem.data.title }}</span>
+                                    {% for artefact in founditem.data.artefacts %}
+                                        <span class="sommaire-artefact-title">{{ artefact.title | markdownifyInline | safe }}</span>
+                                    {% endfor %}
+                                </a>
+                            </h3>
+                            {% if founditem.data.auteurstexte %}
+                                <p class="authors">{{ founditem.data.auteurstexte | markdownifyInline | safe }}</p>
+                            {% endif %}
+                        </li>
+                    {% endif %}
+                {% endfor %}
+            </ul>
+        </li>
+    {% endfor %}
+</ul>

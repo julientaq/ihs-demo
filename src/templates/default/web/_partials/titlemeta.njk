@@ -1,0 +1,9 @@
+{% if type == "notice" %}
+    {{ pageitem.data.title }} — {{ pageitem.data.running | noHtml | safe }}
+{% else %}
+    {% if pageitem.data.running %}
+        {{ pageitem.data.running | noHtml | safe }}
+    {% else %}
+        {{ pageitem.data.title }}
+    {% endif %}
+{% endif %}

@@ -1,0 +1,60 @@
+
+
+backend:
+  name: gitlab
+  branch: main
+  repo: louvre/netlifycmssetup
+  auth_type: pkce # Required for implicit grant
+  app_id: 84acc31a796ee36c10b69fa912b428a6545f9345ed31f0027d9470696cf23774 # Application ID from your GitLab settings
+  api_root: https://gitlab.cfeditions.fr/api/v4
+  base_url: https://gitlab.cfeditions.fr
+  auth_endpoint: oauth/authorize
+  # site_domain: https://lesvoisinsdustudio.ch/louvre
+
+  # you can set local_backend to true
+  # this will cause the backend object to be ignored
+local_backend: true 
+   # url: http://localhost:8081/api/v1
+# you can set this to false to switch back to the live repo
+# publish_mode: editorial_workflow #remove editorial workflow as its in beta for gitlab
+media_folder: "static/images/uploads" # Media files will be stored in the repo under images/uploads
+collections:
+  - name: "oeuvres"
+    label: "œuvre"
+    folder: "/src/content/oeuvres"
+    slug: "/{{id}}-{{title}}.md"
+    create: true
+    fields:
+      - {label: "id", name: "id", widget: "string"}
+      - {label: "filename", name: "filename", widget: "string", required: false}
+      - {label: "author", name: "author", widget: "string"}
+      - {label: "image", name: "image", widget: "image"}
+      - {label: "medium", name: "medium", widget: "string"}
+      - {label: "title", name: "title", widget: "string"}
+      - {label: "width", name: "width", widget: "string"}
+      - {label: "height", name: "height", widget: "string"}
+      - {label: "inventoryNumber", name: "inventoryNumber", widget: "string"}
+      - {label: "creationDate", name: "creationDate", widget: "string"}
+      - {label: "print feu vert", name: "printok", widget: "boolean"}
+      - {label: "screen feu vert", name: "screenok", widget: "boolean"}
+    identifier_field: id
+  - name: "notice"
+    label: "notices" # Used in the UI
+    folder: "/src/content/notices" # The path to the folder where the documents are stored
+    slug: "{{id}}-{{title}}"
+    create: true
+    fields:
+      - {label: "ID", name: "id", widget: "string"}
+      - {label: "Title", name: "title", widget: "string"}
+      - {label: "Notes sur l’état de l’œuvre", name: "notes", widget: "markdown"}
+      - {label: "Historique", name: "historic", widget: "markdown"}
+      - {label: "Bibliographie", name: "biblography", widget: "markdown"}
+      - {label: "Contenu", name: "body", widget: "markdown"}
+  #   label: "catalogue"
+  #   folder: "/src/content/cati"
+  #   # slug: ''
+  #   create: true
+  #   fields: 
+  #     - {label: "id", name: "id", widget: string};
+  #     - {label: "figures", name: "figures", widget:"string"}
+

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="{{ book.metadata.language }}">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>{{ pageitem.data.id }}</title>
+        <link rel="stylesheet" href="/css/{{ book.site.theme }}/print/print.css" />
+        <link rel="stylesheet"
+              href="/css/{{ book.site.theme }}/print/interface.css" />
+        <style>{% include "./_partials/pagedjs-folio.njk" %}</style>
+        {% include "./_partials/pagedjs-scripts.njk" %}
+    </head>
+    <body>
+        <section id="title-page">
+            <h1>{{ book.metadata.title }}</h1>
+            <p class="subtitle">{{ book.metadata.subtitle }}</p>
+        </section>
+        {% for pageitem in collections.wholebookprint %}
+            {% if pageitem.data.type == "front" %}
+                {% include "./gabarits/print-notice.njk" %}
+            {% endfor %}
+            <section id="toc">
+                <ul>
+                    {% for pageitem in collections.wholebookprint %}
+                        <li>
+                            <span>{{ pageitem.data.title }}</span>
+                            <a href="#{{ pageitem.data.id }}"></a>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </section>
+            {% for pageitem in collections.wholebookprint %}
+                <section id="{{ pageitem.data.id }}"
+                         class="{{ pageitem.data.type }} {{ pageitem.data.class }} ord-{{ pageitem.data.order }}">
+                    {% if pageitem.data.type == "notice" %}
+                        {% include "./gabarits/print-notice.njk" %}
+                    {% elif pageitem.data.type == "endnotes" %}
+                        {% include "./gabarits/print-endnotes.njk" %}
+                    {% elif pageitem.data.type == "tdm" %}
+                        {% include "./gabarits/print-sommaire.njk" %}
+                    {% elif pageitem.data.type == "essai" %}
+                        {% include "./gabarits/print-essai.njk" %}
+                    {% elif pageitem.data.type == "bibliography" %}
+                        {% include "./gabarits/print-bibliography.njk" %}
+                    {% elif pageitem.data.type == "credits" %}
+                        {% include "./gabarits/print-credit.njk" %}
+                    {% elif pageitem.data.type == "indices" %}
+                        {% include "./gabarits/print-indices.njk" %}
+                    {% elif pageitem.data.type == "catalogue" %}
+                        {% include "./gabarits/print-catalogue.njk" %}
+                    {% elif pageitem.data.type == "intercalaire" %}
+                        {% include "./gabarits/print-intercalaire.njk" %}
+                    {% else %}
+                        {% if pageitem.data.title %}<p class="running">{{ pageitem.data.title | markdownifyInline | safe }}</p>{% endif %}
+                        <header>
+                            <h1>{{ pageitem.data.title }}</h1>
+                            {% if pageitem.data.subtitle %}<p class="subtitle">{{ pageitem.data.subtitle }}</p>{% endif %}
+                        </header>
+                        <article>{{ pageitem.templateContent | markdownify | intralinks(collections, output) | safe }}</article>
+                    {% endif %}
+                </section>
+            {% endfor %}
+        </body>
+    </html>
+

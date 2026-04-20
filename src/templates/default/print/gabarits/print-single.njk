@@ -1,0 +1,34 @@
+{% if pageitem.data.heroImage %}
+    {% for collFig in collections.illustrations %}
+        {% set incoll = collFig.data.id | lower | replace(".", "") | replace(" ", "") | replace(" ", "") | trim %}
+        {% set pageid = pageitem.data.heroImage | lower | replace(".", "") | replace(" ", "") | replace(" ", "") | trim %}
+        {% if incoll == pageid %}
+            <figure class="background" id="{{ pageid }}-{{ collFig.data.id | slugify }}">
+                <img src="{% if book.site.imageSourceUrl %}{{ book.site.imageSourceUrl }}/{% else %}{{"/images/" | url }}{% endif %}{{ collFig.data.id }}_{{ collFig.data.original_id }}.{{ collFig.data.original_suffix }}"
+                     alt="{{ collFig.data.alt }}" />
+            </figure>
+        {% endif %}
+    {% endfor %}
+{% endif %}
+{% if pageitem.data.running %}<p class="running">{{ pageitem.data.running | markdownifyInline | safe }}</p>{% endif %}
+<header>
+    <h1>{{ pageitem.data.title }}</h1>
+    {% if pageitem.data.subtitle %}<p class="subtitle">{{ pageitem.data.subtitle }}</p>{% endif %}
+</header>
+<article>
+    {{ pageitem.templateContent | markdownify | addID(pageitem.data.id) | noteWithoutBracket | intralinks(collections, output) | safe }}
+    <p class="author">{{ pageitem.data.author }}</p>
+    {% if pageitem.data.authorposte %}<p class="author-poste">{{ pageitem.data.authorposte }}</p>{% endif %}
+    {% if pageitem.data.endingImage %}
+        {% for collFig in collections.illustrations %}
+            {% set incoll = collFig.data.id | lower | replace(".", "") | replace(" ", "") | replace(" ", "") | trim %}
+            {% set pageid = pageitem.data.endingImage | lower | replace(".", "") | replace(" ", "") | replace(" ", "") | trim %}
+            {% if incoll == pageid %}
+                <figure class="endingImage" id="{{ pageid }}-{{ collFig.data.id | slugify }}">
+                    <img src="{% if book.site.imageSourceUrl %}{{ book.site.imageSourceUrl }}/{% else %}{{"/images/" | url }}{% endif %}{{ collFig.data.id }}_{{ collFig.data.original_id }}.{{ collFig.data.original_suffix }}"
+                         alt="{{ collFig.data.alt }}" />
+                </figure>
+            {% endif %}
+        {% endfor %}
+    {% endif %}
+</article>

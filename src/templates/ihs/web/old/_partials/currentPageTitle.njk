@@ -1,0 +1,12 @@
+{%- if pageitem.data.type == "notice" -%}
+    {% if pageitem.data.number %}
+        <span class="number">{{- pageitem.data.number -}}</span><span class="separator">.</span>
+    {% endif %}
+    <span class="title">{{- pageitem.data.artefacts[0].title | markdownifyInline | safe -}}</span>
+{%- else -%}
+    {%- if pageitem.data.running -%}
+        {{- pageitem.data.running | markdownifyInline | safe -}}
+    {%- else -%}
+        {{- pageitem.data.title -}}
+    {%- endif -%}
+{%- endif -%}

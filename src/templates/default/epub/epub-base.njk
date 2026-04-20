@@ -1,0 +1,73 @@
+<?xml version="1.0" standalone="no"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xml:lang="{{ book.metadata.language }}"
+      xmlns:epub="http://www.idpf.org/2007/ops">
+    <head>
+        <title>{{ pageitem.data.title }}</title>
+        <link rel="stylesheet" type="text/css" href="../Styles/epub.css" />
+    </head>
+    <body class="{% if pageitem.data.type == "cover" %}cover{% endif %} {{ pageitem.data.bodyclass }}">
+        {% if pageitem.data.type == "notice" %}
+            <section id="{{ pageitem.data.id | slugify }}" class="notice">
+                {% include "./gabarits/epub-notice.njk" %}
+            </section>
+        {% elif pageitem.data.type == "tdm" %}
+            <section id="{{ pageitem.data.id | slugify }}"
+                     class="toc {{ pageitem.data.class }} {{ pageitem.data.type }}">
+                {% include "./gabarits/epub-sommaire.njk" %}
+            </section>
+        {% elif pageitem.data.type == "essai" %}
+            <section id="{{ pageitem.data.id | slugify }}"
+                     class="essai textlong {{ pageitem.data.class }} {{ pageitem.data.type }}">
+                {% include "./gabarits/epub-essai.njk" %}
+            </section>
+        {% elif pageitem.data.type == "bibliography" %}
+            <section id="{{ pageitem.data.id | slugify }}"
+                     class="bibliography {{ pageitem.data.class }} {{ pageitem.data.type }}">
+                {% include "./gabarits/epub-biblio.njk" %}
+            </section>
+        {% elif pageitem.data.type == "credits" %}
+            <section id="credits-{{ pageitem.data.id | slugify }}"
+                     class="credits {{ pageitem.data.class }} {{ pageitem.data.type }}">
+                {% include "./gabarits/epub-credit.njk" %}
+            </section>
+        {% elif pageitem.data.type == "front" or pageitem.data.type == "colophon" %}
+            <section id="{{ pageitem.data.id | slugify }}"
+                     class="single {{ pageitem.data.class }} {{ pageitem.data.type }}">
+                {% include "./gabarits/epub-single.njk" %}
+            </section>
+        {% elif pageitem.data.type == "body" %}
+            <section id="body-{{ pageitem.data.id | slugify }}"
+                     class="single {{ pageitem.data.class }} {{ pageitem.data.type }}">
+                {% include "./gabarits/epub-single.njk" %}
+            </section>
+        {% elif pageitem.data.type == "indices" %}
+            <section id="{{ pageitem.data.id | slugify }}"
+                     class="indices {{ pageitem.data.class }} {{ pageitem.data.type }}">
+                {% include "./gabarits/epub-indice.njk" %}
+            </section>
+        {% elif pageitem.data.type == "catalogue" %}
+            <section id="{{ pageitem.data.id | slugify }}"
+                     class="{{ pageitem.data.class }} catalogue-intro">
+                {% include "./gabarits/epub-catalogue-intro.njk" %}
+            </section>
+        {% elif pageitem.data.type == "intercalaire" %}
+            <section id="{{ pageitem.data.id | slugify }}"
+                     class="{{ pageitem.data.class }} intercalaire">
+                {% include "./gabarits/epub-intercalaire.njk" %}
+            </section>
+        {% elif pageitem.data.type == "cover" %}
+            {% include "./gabarits/epub-cover.njk" %}
+        {% else %}
+            <section id="{{ pageitem.data.id | slugify }}"
+                     class="{{ pageitem.data.class }} {{ pageitem.data.type }}">
+                <header>
+                    <h1>{{ pageitem.data.title }}</h1>
+                    <div class="intro">{{ templateContent | safe }}</div>
+                </header>
+                {{ pageitem.templateContent |  markdownify | safe }}
+            </section>
+        {% endif %}
+    </body>
+</html>

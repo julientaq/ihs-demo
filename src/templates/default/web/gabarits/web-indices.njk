@@ -1,0 +1,8 @@
+<main>
+    <header>
+        <h1>{{ title }}</h1>
+    </header>
+    <div class="subtoc">{{ content | markdownify |  addID(id, false) |  toc(tags=['h2']) | safe }}</div>
+    <article>{{ content | markdownify |  addID(id, false) | safe }}</article>
+</main>
+<script src="{{ "/" | url}}js/indices.js"></script>

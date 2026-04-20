@@ -1,0 +1,51 @@
+<header>
+    <h1>
+        {{ pageitem.data.title }}
+        {% if pageitem.data.subtitle %}. {{ pageitem.data.subtitle }}{% endif %}
+    </h1>
+</header>
+<article>
+    {% for division in toc %}
+        {% for item in division.items %}
+            {# get the item data #}
+            {% for page in collections.wholebookprint %}
+                {% if page.data.showendnotes != false and page.data.id == item.id %}
+                    {% set length = (page.templateContent | footnoteOnly(pagename)).length %}
+                    {% if length > 2 %}
+                        <h4 id={{ page.data.title | slugify }}>
+                            {% if page.data.type == "notice" %}
+                                <span class="cat-num">{{ page.data.title | markdownifyInline | safe }} |</span>
+                                {% for artefact in page.data.artefacts %}
+                                    <span>{{ artefact.title | markdownifyInline | safe }}
+                                        {% if not loop.last %};{% endif %}
+                                    </span>
+                                {% endfor %}
+                            {% endif %}
+                            {% if page.data.indexid %}
+                                <span class="essai-num">{{ page.data.indexid  | markdownifyInline | safe }}</span>
+                            {% endif %}
+                            {% if page.data.running %}
+                                <span class="artefact-title">{{ page.data.running  | markdownifyInline | safe }}</span>
+                            {% endif %}
+                        </h4>
+                        {% set pagename = page.data.id | replace(".","" ) | replace(" ", "") | replace(" ", "")  | slugify %}
+                        <div class="notes">{{ page.templateContent | link2cat(cats) |   footnoteOnly(pagename)  | safe }}</div>
+                    {% endif %}
+                {% endif %}
+            {% endfor %}
+        {% endfor %}
+    {% endfor %}
+    {# to do : set order #}
+    {% if pageitem.data.endingImage %}
+        {% for collFig in collections.illustrations %}
+            {% set incoll = collFig.data.id | lower | replace(".", "") | replace(" ", "") | replace(" ", "") | trim %}
+            {% set pageid = pageitem.data.endingImage | lower | replace(".", "") | replace(" ", "") | replace(" ", "") | trim %}
+            {% if incoll == pageid %}
+                <figure class="endingImage" id="{{ pageid }}-{{ collFig.data.id | slugify }}">
+                    <img src="{% if book.site.imageSourceUrl %}{{ book.site.imageSourceUrl }}/{% else %}{{"/images/" | url }}{% endif %}{{ collFig.data.id }}_{{ collFig.data.original_id }}.{{ collFig.data.original_suffix }}"
+                         alt="{{ collFig.data.alt }}" />
+                </figure>
+            {% endif %}
+        {% endfor %}
+    {% endif %}
+</article>

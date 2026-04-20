@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Document</title>
+        <link rel="stylesheet" href="/css/tool.css">
+    </head>
+    <body>
+        {% set logoanimation = true %}
+        <figure class="logo">
+            {% include "./ihs/commons/_logo.njk" %}
+        </figure>
+        <div class="logo2">{% include "./ihs/commons/_logo.njk" %}</div>
+        <h1 class="sitetitle">{{ site.title }}</h1>
+        <h1>debug mode</h1>
+        <h2>data from the page you’re on</h2>
+        <pre>\{\{ title \}\}: {{title}}</pre>
+        <pre>\{\{ author \}\}: {{author}}</pre>
+        <pre>\{\{ whatever \}\}: {{whatever}}</pre>
+        <h2>data from the site</h2>
+        <section>
+            <p>
+                <pre>\{\{ site.theme \}\}</pre>
+                <pre>\{\{ site.title \}\}</pre>
+                <pre>\{\{ site.theme \}\} site: {{site.theme}}</pre>
+            </p>
+        </section>
+        <h2>data from the book</h2>
+        <p>when you’re inside a book, you can call book.</p>
+        <p>
+            <pre>\{\{ book.theme \}\} book.theme: {{book.theme}}</pre>
+        </p>
+        <p>for a chapter, no need to add anything.</p>
+        <section>
+            <h2>book collection testing</h2>
+            there is {{ collections.books }} book(s)
+            {% for entry in collections.books %}
+                <li>
+                    <h3>{{ entry.data.book.title }}</h3>
+                    <p>by {{ entry.data.book.author }}</p>
+                </li>
+            {% endfor %}
+        </section>
+        <section>
+            <h2>Pages collection testing</h2>
+            {% for entry in collections.pages %}
+                <p>
+                    pages title: {{ entry.data.title }} <a href="{{ entry.data.id }}/">link {{ entry.data.title }}</a>
+                </p>
+            {% endfor %}
+        </section>
+    </body>
+</html>

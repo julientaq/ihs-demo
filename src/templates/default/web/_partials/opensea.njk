@@ -1,0 +1,39 @@
+<section id="openSeaDragon-wrapper" class="hide showleft">
+    <div class="buttonList">
+        <div class="leftbit">
+            <button id="dsd-zoom-in" title="Zoom avant">
+                {% include "./icons/visio-zoom.njk" %}
+                <span class="text">zoom avant</span>
+            </button>
+            <button id="dsd-zoom-out" title="Zoom arrière">
+                {% include "./icons/visio-zoomback.njk" %}
+                <span class="text">zoom arrière</span>
+            </button>
+            <!-- <button id="dsd-home">zoom normal</button> -->
+            <!-- <button id="dsd-full-page">plein écran</button>-->
+            <!-- <button id="dsd-next"> -->
+            <!--   <button id="dsd-previous"> -->
+        </div>
+        <div class="middlebit">
+            <button id='pushleft' title="Ancrer la visionneuse à gauche">
+                {% include "./icons/visio-gauche.njk" %}
+                <span class="text">Ancrer la visionneuse à gauche</span>
+            </button>
+            <button id='pushtop' title="Visionneuse plein écran">
+                {% include "./icons/visio-pleinecran.njk" %}
+                <span class="text">Mettre la visionneuse en plein écran</span>
+            </button>
+            <button id='pushright' title="Ancrer la visionneuse à droite">
+                {% include "./icons/visio-droite.njk" %}
+                <span class="text">Ancrer la visionneuse à droite</span>
+            </button>
+        </div>
+        <div class="rightbit">
+            <button id='modal-close' title="Fermer la visionneuse">
+                {% include "./icons/visio-close.njk" %}
+                <span class="text">Fermer</span>
+            </button>
+        </div>
+    </div>
+    <div id="openSeaDragon"></div>
+</section>

@@ -1,0 +1,22 @@
+<main class="list">
+    <header>
+        <h1>{{ pageitem.data.title }}</h1>
+    </header>
+    <section class="content">
+        <section class="toread" id="intro">
+            {{ pageitem.content | safe }}
+        </section>
+        <section id="essays" class="toread">
+            <ul>
+                {% for essay in collections[pageitem.data.collection] %}
+                    <li>
+                        <a href="{{ essay.data.computedUrl }}">
+                            <h2>{{ essay.data.title }}</h2>
+                            <p class="list-author">{{ essay.data.author }}</p>
+                        </a>
+                    </li>
+                {% endfor %}
+            </ul>
+        </section>
+    </section>
+</main>

@@ -1,0 +1,36 @@
+<aside class="meta">
+    {% if artefacts.length > 1 -%}
+        {% if artefact.view %}<span class="notice-vue-num">Vue {{ artefact.view }}:</span>{%- endif %}
+            <h2>{{ artefact.title | markdownifyInline | updateBib(bibliography, id, page.url) | safe }}</h2>
+        {% endif %}
+        {% if artefact.medium %}{{ artefact.medium | markdownify | updateBib(bibliography, id, page.url) | safe }}{% endif %}
+        {% if artefact.dimension %}
+            {{ artefact.dimension | markdownify| updateBib(bibliography, id, page.url) | safe }}
+        {% endif %}
+        {% if artefact.inventaire %}
+            {{ artefact.inventaire | markdownify| updateBib(bibliography, id, page.url) | safe }}
+        {% endif %}
+        {% if artefact.samedate %}
+            {{ artefact.samedate | markdownify | updateBib(bibliography, id, page.url) | safe }}
+        {% endif %}
+        {% if artefact.inscription %}{{ artefact.inscription | markdownify | safe }}{% endif %}
+        {% if artefact.linkark %}
+            <p>
+                {% set linklabel = "" %}
+                {% if artefact.linkark.label %}
+                    {% set linklabel = artefact.linkark.label %}
+                {% else %}
+                    {% set linklabel = artefact.linkark.url %}
+                {% endif %}
+                <a class="linkark"
+                   title="Nouvelle fenêtre - {{ linklabel }}"
+                   target="_blank"
+                   href="{{ artefact.linkark.url }}">{{ linklabel }}</a>
+            </p>
+        {% endif %}
+        {% if artefact.credit %}<p class="credit">{{ artefact.credit }}</p>{% endif %}
+    </aside>
+    {# medium: "Huile sur bois (peuplier)" #}
+    {# dimension: "H. 79,4 ; L. 53,4 cm" #}
+    {# inventaire: "INV. 779" #}
+    {# samedate: "1503-1519" #}

@@ -1,0 +1,9 @@
+<nav>
+    <ul>
+        {% for entry in collections.inmenu %}
+            <li>
+                <a href="/{{ entry.data.editype }}/{{ entry.data.id }}">{{ entry.data.title }}</a>
+            </li>
+        {% endfor %}
+    </ul>
+</nav>

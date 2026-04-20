@@ -1,0 +1,89 @@
+{% extends "./web-base.njk" %}
+{% block content %}
+    <main>
+        <header>
+            <h1 id="title">{{ title }}</h1>
+        </header>
+        <aside class="inputblock">
+            <label for="searchInput">Que recherchez-vous ?</label>
+            <input id="searchInput" type="text" />
+            <button id="searchIcon">
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     width="24"
+                     height="24"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="white"
+                     stroke-width="2"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+            </button>
+            <div class="andor">
+                <label>
+                    <input type="radio" id="and" name="andor" value="and" checked>
+                    <span>et</span>
+                </label>
+                <label>
+                    <input type="radio" id="or" name="andor" value="or">
+                    <span>ou</span>
+                </label>
+            </div>
+            <div class="previousSearch">
+                <button class="clearPrevious">Supprimer les précédentes recherches</button>
+            </div>
+        </aside>
+        <template class="searchspace">
+            <main class="content">
+                {% for item in collections.wholebookweb %}
+                    <section class="data"
+                             id="{{ item.data.id }}"
+                             data-home-url="{{ outputUrlFolder }}/{{ item.data.id | htmlBaseUrl }}/">
+                        <h1>{{ item.data.title }}</h1>
+                        <h1>{% include "./_partials/currentPageTitle.njk" %}</h1>
+                        {{ item.templateContent | markdownify | notePerChapters(item.data.id) |  addID(item.data.id) | intralinks(collections, output) | safe }}
+                    </section>
+                {% endfor %}
+                <section class="data"
+                         id="bibliographie"
+                         data-home-url="{{"/bibliographie/" | htmlBaseUrl }}">
+                    {% for biblio in bibliography %}
+                        <h2>{{ biblio.title }}</h2>
+                        {% for ref in biblio.entries %}
+                            <p id="dt-{{ ref.refAbr | slugify }}">{{ ref.refAbr | markdownifyInline | safe }}</p>
+                            <p id="dd-{{ ref.refAbr | slugify }}">{{ ref.refLong | markdownifyInline | safe }}</p>
+                        {% endfor %}
+                    {% endfor %}
+                </section>
+            </main>
+        </template>
+        <p class="searchNoResult">Il n’y a aucun résultat pour votre recherche</p>
+        <section class="results">
+        </section>
+    </main>
+</main>
+{% endblock content %}
+{% block nav %}
+    {# nothing  #}
+{% endblock nav %}
+{% block nextbit %}
+    {# <p>nothing</p> #}
+{% endblock nextbit %}
+{% block footer %}
+    {% include "./_partials/footer.njk" %}
+{% endblock footer %}
+{% block scripts %}
+    <script src="/js/text-annotator.min.js"></script>
+    <script src="/js/search.js"></script>
+{% endblock %}
+{% block scriptsup %}
+    <script>
+      const searchlink = document.querySelector('#recherche')
+      searchlink.href = document.referrer
+      searchlink.setAttribute("title", "Retour")
+    </script>
+{% endblock scriptsup %}
+</body>
+</html>

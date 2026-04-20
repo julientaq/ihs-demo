@@ -1,0 +1,12 @@
+<header>
+    <h1>{{ pageitem.data.title }}</h1>
+</header>
+<ul>
+    {% for fig in collections.figures %}
+        <li id="{{ fig.data.id | slugify }}">
+            <span class="credit-number">{{ fig.data.contextual_id }} – </span>
+            {# {% if fig.data.caption %}<p class="credit-legende">{{ fig.data.caption | markdownify | safe }}</p>{% endif %} #}
+            {% if fig.data.credit %}<span class="credit-oeuvre">{{ fig.data.credit| markdownifyInline | safe }}</span>{% endif %}
+        </li>
+    {% endfor %}
+</ul>

@@ -1,0 +1,19 @@
+{# if page has startpage #}
+{% if pageitem.data.startpage == "left" %}
+    <div class="Push">
+        <p></p>
+    </div>
+{% else %}
+    {# find the folio, if it’s left, add p  #}
+    {% for division in toc %}
+        {% for item in division.items %}
+            {% if item.id == pageitem.data.id %}
+                {% if item.startpage % 2 == 0 %}
+                    <div class="Push">
+                        <p></p>
+                    </div>
+                {% endif %}
+            {% endif %}
+        {% endfor %}
+    {% endfor %}
+{% endif %}

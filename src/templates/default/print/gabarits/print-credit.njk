@@ -1,0 +1,30 @@
+<header>
+    <h1>{{ pageitem.data.title }}</h1>
+</header>
+<article>
+{% if pageitem.data.sort == "credits" %}
+    {% set credits = collections.figures | reorderByCredits %}
+    {% for credit in credits %}
+        <p class="credit-name">{{ credit.nom }}</p>
+        <ul>
+            {% for fig in credit.data %}
+                <li id="{{ fig.id | slugify }}">
+                    <span class="credit-number">{{ fig.contextual_id }}</span>
+                    {# {% if fig.caption %}<p class="credit-legende">{{ fig.caption | markdownify | safe }}</p>{% endif %} #}
+                    {% if fig.credit %}<span class="credit-oeuvre">{{ fig.credit| markdownify | safe }}</span>{% endif %}
+                </li>
+            {% endfor %}
+        </ul>
+    {% endfor %}
+{% else %}
+    <ul>
+        {% for fig in collections.figures %}
+            <li id="{{ fig.data.id | slugify }}">
+                <span class="credit-number">{{ fig.contextual_id }}</span>
+                {# {% if fig.data.caption %}<p class="credit-legende">{{ fig.caption | markdownify | safe }}</p>{% endif %} #}
+                {% if fig.data.credit %}<span class="credit-oeuvre">{{ fig.credit | markdownify | safe }}</span>{% endif %}
+            </li>
+        {% endfor %}
+    </ul>
+{% endif %}
+</article>

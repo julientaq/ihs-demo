@@ -1,0 +1,38 @@
+<header>
+    <h1>{{ pageitem.data.title }}</h1>
+    <div class="intro">{{ templateContent | safe }}</div>
+</header>
+<article class="content">
+    <div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                {% for column in pageitem.data.table %}
+                    <th id="{{ column.var }}"
+                        {% if column.var == "cat" %}class="th-selected"{% endif %}>{{ column.header }}</th>
+                {% endfor %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for stele in cats %}
+                {% if stele[pageitem.data.subset.var] == pageitem.data.subset.value %}
+                    <tr>
+                        {% for metainword in catsword | where("id", stele.id) %}
+                            {% for column in pageitem.data.table %}
+                                {% if column.var == "historique" %}
+                                    <td class="{{ column.var }}">{{ stele[column.var] | markdownifyInline | safe }}</td>
+                                {% elseif column.var == "cat" %}
+                                    <td class="{{ column.var }}">{% if stele[column.var] %}<a href="stele-{{ stele.cat }}.xhtml"><span class="cat-word">Cat.</span>&#x202F;{{ stele[column.var] }}</a>{% endif %}</td>
+                                {% else %}
+                                    <td class="{{ column.var }}">{% if stele[column.var] %}<a href="stele-{{ stele.cat }}.xhtml">{{ stele[column.var] }}</a>{% endif %}
+                                    </td>
+                                {% endif %}
+                            {% endfor %}
+                        {% endfor %}
+                    </tr>
+                {% endif %}
+            {% endfor %}
+        </tbody>
+    </table>
+    </div>
+</article>
