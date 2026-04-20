@@ -90,10 +90,9 @@ header {
 #scrollgutter {
   grid-column: scroll;
   width: 1ch;
-  /* border-left: 1px solid var(--color-main); */
   position: sticky;
   top: 0;
-  height: 100vh;
+  height: 99vh;
   background: linear-gradient(
     90deg,
     transparent 48%,
