@@ -1,0 +1,95 @@
+<!-- métadonnées standard -->
+<meta name="title"
+      content="{% include "./titlemeta.njk" %} — {{ book.metadata.title }}. {{ book.metadata.subtitle }}" />
+<meta name="description"
+      content="{{ book.metadata.description | markdownifyInline | safe | noHtml }}" />
+<meta name="keywords"
+      lang="fr"
+      content="{% for keyword in book.metadata.keywords.fr %}{{ keyword | markdownifyInline | safe | noHtml }},{% endfor %}" />
+<meta name="keywords"
+      lang="en"
+      content="{% for keyword in book.metadata.keywords.en %}{{ keyword | markdownifyInline | safe | noHtml }},{% endfor %}" />
+{% for creator in book.metadata.creators %}
+    <meta name="author"
+          content="{{ creator.complete_name }} ({{ creator.role }})" />
+{% endfor %}
+<!-- métadonnées dublin core -->
+<link rel="schema.dc" href="http://purl.org/dc/elements/1.1/" />
+<meta name="dc.title" content="{{ book.metadata.title }}" />
+<meta name="dc.subtitle" content="{{ book.metadata.subtitle }}" />
+{% for creator in book.metadata.creators %}
+    <meta name="dc.creator"
+          content="{{ creator.complete_name }} ({{ creator.role }})" />
+{% endfor %}
+{% for contributor in book.metadata.contributors %}
+    <meta name="dc.contributor"
+          content="{{ contributor.complete_name }} ({{ contributor.role }})" />
+{% endfor %}
+<meta name="dc.language" content="{{ book.metadata.language }}" />
+<meta name="dc.publication_date"
+      content="{{ book.metadata.publication_date }}" />
+{% for publisher in book.metadata.publishers %}<meta name="dc.publisher" content="{{ publisher }}" />{% endfor %}
+<meta name="dc.rights" content="{{ book.metadata.rights }}" />
+<meta name="dc.type" content="interactive ressource" />
+<meta name="dc.format" content="text/html" />
+<meta name="dc.source"
+      content="Original publication: {{ book.metadata.title }}. {{ book.metadata.subtitle }}, ISBN:{{ book.metadata.format[0].identifiers.isbn }}" />
+<meta name="dc.identifier"
+      content="ISBN:{{ book.metadata.format[3].identifiers.isbn }}" />
+<meta name="dc.identifier"
+      content="urn:doi:{{ book.metadata.format[3].identifiers.doi }}" />
+<meta name="dc.identifier" content="{{ book.metadata.format[3].url }}" />
+{% for keyword in book.metadata.keywords.fr %}
+    <meta name="dc.subject"
+          content="{{ keyword | markdownifyInline | safe | noHtml }}" />
+{% endfor %}
+{% for keyword in book.metadata.keywords.en %}
+    <meta name="dc.subject"
+          content="{{ keyword | markdownifyInline | safe | noHtml }}" />
+{% endfor %}
+<!-- métadonnées accessibilité -->
+{% for access in book.metadata.accessibility.accessMode %}
+    <meta property="accessMode" content="{{ access }}" />
+{% endfor %}
+<meta property="accessModeSufficient"
+      content="{{ book.metadata.accessibility.accessModeSufficient }}" />
+{% for access in book.metadata.accessibility.accessibilityFeatures %}
+    <meta property="accessibilityFeatures" content="{{ access }}" />
+{% endfor %}
+<meta property="accessibilityHazard"
+      content="{{ book.metadata.accessibility.accessibilityHazard }}" />
+<meta property="accessibilitySummary"
+      content="{{ book.metadata.accessibility.accessibilitySummary }}" />
+<!-- métadonnées OGP -->
+<meta property="og:title"
+      content="{{ book.metadata.title }}. {{ book.metadata.subtitle }}" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="{{ book.metadata.format[3].url }}" />
+<meta property="og:image" content="{{ book.metadata.coverImage }}" />
+<!-- minimum 1200x630, 1.91:1 ratio -->
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt"
+      content="Couverture - {{ book.metadata.title }}" />
+<meta property="og:description"
+      content="{{ book.metadata.short_description }}" />
+<meta property="og:locale" content="{{ book.metadata.language }}" />
+<meta property="og:site_name" content="{{ book.metadata.title }}" />
+<!-- métadonnées spécifiques à Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta property="twitter:title"
+      content="{{ book.metadata.title }}. {{ book.metadata.subtitle }}" />
+<meta property="twitter:description"
+      content="{{ book.metadata.short_description }}" />
+<meta property="twitter:image" content="{{ book.metadata.coverImage }}" />
+<meta property="twitter:image:alt"
+      content="Couverture - {{ book.metadata.title }}" />
+<!-- Favicon -->
+<link rel="icon" href="/images/favicon.ico" sizes="32x32">
+<link rel="icon" href="/images/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+{% block scripthead %}
+{% endblock scripthead %}
+{% block analytics %}
+    {# {% include "../_partials/analytics.njk" %} #}
+{% endblock analytics %}

@@ -1,0 +1,16 @@
+---
+permalink: /print/index2.html
+---
+
+{% block content %}
+    <ul>
+        {% for page in collections.wholeprint %}
+            <li>
+                <p>{{ page.data.title }},</p>
+                <p>
+                    url: <a href="/print{{ page.data.computedUrl }}">print</a>
+                </p>
+            {% endfor %}
+        </li>
+    </ul>
+{% endblock content %}

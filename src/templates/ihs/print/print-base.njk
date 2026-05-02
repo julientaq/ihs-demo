@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="{{ book.metadata.language }}">
+    <head>
+        <title>{%- include "./_partials/titlemeta.njk" %}
+        — {{ book.metadata.title }}. {{ book.metadata.subtitle }}</title>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        {% if pageitem.data.theme %}
+            <link rel="stylesheet"
+                  href="/css/themes/{{ pageitem.data.theme }}/print.css">
+        {% elif pageitem.data.site.theme %}
+            <link rel="stylesheet"
+                  href="/css/themes/{{ pageitem.data.site.theme }}/print.css">
+        {% endif %}
+        {% include "./_partials/printscripts.njk" %}
+    </head>
+    <body class="{{ bodyclass }} {{ pageitem.data.type }} {{ pageitem.data.bodyclass }} {% block bodyclass %} {% endblock bodyclass %}"
+          lang="{% if pageitem.data.lang %}{{ lang }}{% else %}{{ pageitem.data.site.lang }}{% endif %}">
+        {% block topbar %}
+            {% include "./_partials/topbar.njk" %}
+        {% endblock topbar %}
+        {% block toc %}
+        {% endblock toc %}
+        {% block nav %}
+        {% endblock nav %}
+        {% block content %}
+            {# //create a page master for each type of page #}
+            {% if pageitem.data.type == "home" %}
+                {% include "./masters/home.njk" %}
+            {% elif pageitem.data.type == "list" %}
+                {% include "./masters/list.njk" %}
+                {# # if it has no type, use the editype #}
+            {% elif pageitem.data.editype == "essays" %}
+                {% include "./masters/essay-single.njk" %}
+            {% else %}
+                {% include "./masters/default.njk" %}
+            {% endif %}
+        {% endblock content %}
+        {% block nextbit %}
+        {% endblock nextbit %}
+        {% block footer %}
+        {% endblock footer %}
+        {% block scripts %}
+        {% endblock scripts %}
+        {% block scriptsup %}
+        {% endblock scriptsup %}
+        {# // check javascript #}
+        <script>document.body.classList.add("js-accepted");</script>
+    </body>
+</html>

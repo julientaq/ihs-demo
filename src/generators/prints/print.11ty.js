@@ -58,6 +58,10 @@ function generateURL(data) {
     //no date let’s use the id
     return `${d.editype || ""}/${data.id}/index.html`;
   }
+  if (data.title) {
+    //no date let’s use the id
+    return `${d.editype || ""}/${this.slugify(data.title)}/index.html`;
+  }
 
   return `${d.editype || ""}/${date}/index.html`;
 }

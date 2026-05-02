@@ -1,0 +1,67 @@
+{% set valid_chapters = [] %}
+{% for division in toc %}
+    {% for item in division.items %}
+        {% for bookitem in collections.wholebook %}
+            {% if bookitem.data.id == item.id %}
+                {% if output and bookitem.data.sorties and output in bookitem.data.sorties %}
+                    {% set valid_chapters = valid_chapters.concat([bookitem]) %}
+                {% endif %}
+            {% endif %}
+        {% endfor %}
+    {% endfor %}
+{% endfor %}
+{% set prev = "" %}
+{% set next = "" %}
+{% for i in range(0, valid_chapters.length) %}
+    {% if pageitem.data.id == valid_chapters[i].data.id %}
+        {% set current = valid_chapters[i] %}
+        {% if i > 0 %}
+            {% set prev = valid_chapters[i - 1] %}
+        {% endif %}
+        {% if i + 1 < valid_chapters.length %}
+            {% set next = valid_chapters[i + 1] %}
+        {% endif %}
+    {% endif %}
+{% endfor %}
+<nav class="nextPrev">
+    {% if pageitem.data.runningheadprev %}
+        <span class="previous">{{ pageitem.data.runningheadprev | markdownifyInline | safe }}</span>
+    {% elif prev %}
+        {% set prevurl = outputUrlFolder + "/" + (prev.data.id) %}
+        <a class="previous"
+           title="Page précédente — {{ prev.data.title }}"
+           href="{{ prevurl }}">
+            <span class="label">
+                {% if prev.data.indexid %}<span class="number">{{ prev.data.essainum }}.</span>{% endif %}
+                {% if prev.data.titlemenu %}
+                    {{ prev.data.titlemenu | markdownifyInline | safe }}
+                {% else %}
+                    {{ prev.data.title | markdownifyInline | safe }}
+                {% endif %}
+            </span>
+        </a>
+    {% else %}
+        <span></span>
+    {% endif %}
+    <span class="runninghead-title">{% include "./currentPageTitle.njk" %}</span>
+    {% if pageitem.data.runningheadnext %}
+        <span class="next">{{ pageitem.data.runningheadnext | markdownifyInline | safe }}</span>
+        {# add a custom next #}
+    {% elif next %}
+        {% set nexturl = outputUrlFolder + "/" + (next.data.id) %}
+        <a class="next"
+           title="Page suivante — {{ next.data.title }}"
+           href="{{ nexturl }}">
+            <span class="label">
+                {% if next.data.indexid %}<span class="number">{{ next.data.essainum }}.</span>{% endif %}
+                {% if next.data.titlemenu %}
+                    {{ next.data.titlemenu | markdownifyInline | safe }}
+                {% else %}
+                    {{ next.data.title | markdownifyInline | safe }}
+                {% endif %}
+            </span>
+        </a>
+    {% else %}
+        <span></span>
+    {% endif %}
+</nav>

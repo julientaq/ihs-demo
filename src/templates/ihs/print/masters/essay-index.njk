@@ -1,0 +1,15 @@
+<main class="essay">
+    <aside id="meta">
+    </aside>
+    <div class="running">
+        <em></em> by {{ pageitem.data.author }}</em>
+    </div>
+    <header>
+        <h1>{{ pageitem.data.title }}</h1>
+    </header>
+    <section class="content">
+        <section class="toread">
+            {{ pageitem.templateContent | safe }}
+        </section>
+    </section>
+</main>
