@@ -8,14 +8,14 @@
                 <p>{{ pageitem.data.issue }}</p>
                 <p>{{ pageitem.data.date }}</p>
             </li>
-            <li class="logo"></li>
-            {%- for b in pageitem.data.toc %}
+            {%- for b in pageitem.data.toc -%}
                 <li class="entry">
                     <span class="author">{{ b.author }}</span>
                     <span class="title">{{ b.title }}</span> <a href="{{ b.url }}">{{ b.url | wbrToUrlInline | markdownifyInline | safe }}</a>
                     <span class="qr">{{ b.url | qrgen(pageitem.data.color, pageitem.data.background) | safe }}</span>
                 </li>
-            {% endfor -%}
+            {%- endfor -%}
+            <li class="logo">{% include "./../../commons/_logo_6.njk" %}</li>
         </ul>
     </div>
     </paged-page>
