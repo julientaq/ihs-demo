@@ -32,6 +32,8 @@
     "@11ty/eleventy-fetch": "^4.0.0",
     "@11ty/eleventy-img": "^3.1.0",
     "@11tyrocks/eleventy-plugin-lightningcss": "^1.1.2",
+    "@bmlt-enabled/qrcode-svg": "^1.2.0",
+    "@qr-platform/qr-code.js": "^0.20.14",
     "axios": "^1.4.0",
     "cheerio": "^1.0.0-rc.10",
     "copy-and-watch": "^0.1.6",
@@ -70,6 +72,9 @@
     "out-url": "^1.1.3",
     "parse5": "^7.1.2",
     "prettier": "^3.0.3",
+    "qr-code-styling": "^1.9.2",
+    "qrcode": "^1.5.4",
+    "qrcode-svg": "^1.1.0",
     "uuid": "^9.0.0",
     "xmlbuilder2": "^4.0.3",
     "xmlserializer": "^0.6.1"

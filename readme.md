@@ -1,3 +1,13 @@
+
+homepage
+
+1square by thing you want to show:
+latest entry
+latest menu
+tags
+whatever
+
+
 ---
 
 book system 

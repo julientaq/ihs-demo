@@ -1,1 +1,7 @@
-// this files is for the plugins in use for any custom code, they’re not part of default Velour.
+import qrcode from "./plugins/handling-qr.js";
+
+export default function (eleventyConfig) {
+  console.log("paa");
+  //collection for credits
+  eleventyConfig.addPlugin(qrcode);
+}

@@ -1,0 +1,154 @@
+@font-face {
+  font-family: "Piazzolla Thin";
+  src: url("Piazzolla[opsz,wght].woff2");
+  font-weight: 100 900;
+}
+
+@font-face {
+  font-family: piazolla;
+  src: url("/fonts/Piazzolla-Italic[opsz,wght].woff2");
+  font-weight: 100 900;
+}
+
+.poster {
+  height: 100%;
+  width: 100%;
+  font-family: piazolla;
+
+  --blue-1: oklch(30% 0.15 230);
+  --blue-2: oklch(30% 0.45 230);
+  --blue-3: oklch(50% 0.15 230);
+  --blue-4: oklch(60% 0.15 230);
+  --blue-5: oklch(70% 0.15 230);
+  --blue-6: oklch(80% 0.15 230);
+  --blue-7: oklch(90% 0.15 230);
+  --blue-8: oklch(100% 0.15 230);
+  --blue-9: oklch(40% 0.15 230);
+  --blue-10: oklch(60% 0.15 230);
+  --blue-11: oklch(20% 0.15 230);
+  --blue-12: oklch(10% 0.15 230);
+
+  /* --blue-7: oklch(70% 0.15 240); */
+  /* --blue-7: oklch(70% 0.15 240); */
+  /* --blue-2: oklch(30% 0.15 240); */ /* --blue-8: hsl(205, 50, 60); */
+  /* --blue-9: hsl(215, 50, 60); */ /* --blue-10: hsl(225, 50, 60); */
+  /* --blue-11: hsl(235, 50, 60); */ /* --blue-12: hsl(245, 50, 60); */
+  /* --blue-1: hsl(185, 50, 40); */ /* --blue-2: hsl(195, 50, 50); */
+  /* --blue-3: hsl(205, 50, 50); */ /* --blue-4: hsl(215, 50, 50); */
+  /* --blue-5: hsl(225, 50, 50); */ /* --blue-6: hsl(185, 50, 50); */
+}
+
+.entries {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(4, 25%);
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  list-style-type: none;
+  & li {
+    position: relative;
+    overflow: hidden;
+    border: 2px solid var(--blue-5);
+    width: 100%;
+    height: 100%;
+    background: var(--color-blue);
+    color: var(--color-reverse);
+
+    &:nth-of-type(1) {
+      --color-blue: var(--blue-1);
+      --color-reverse: var(--blue-5);
+    }
+    &:nth-of-type(2) {
+      /* --color-blue: var(--blue-2); */
+      --color-blue: var(--blue-1);
+      --color-reverse: var(--blue-5);
+    }
+    &:nth-of-type(3) {
+      --color-blue: var(--blue-3);
+      --color-reverse: var(--blue-5);
+    }
+    &:nth-of-type(4) {
+      /* --color-blue: var(--blue-4); */
+      --color-reverse: var(--blue-3);
+      --color-reverse: var(--blue-5);
+    }
+    &:nth-of-type(5) {
+      /* --color-blue: var(--blue-5); */
+      --color-reverse: var(--blue-3);
+      --color-reverse: var(--blue-5);
+    }
+    &:nth-of-type(6) {
+      /* --color-blue: var(--blue-6); */
+      --color-reverse: var(--blue-3);
+    }
+    &:nth-of-type(7) {
+      /* --color-blue: var(--blue-7); */
+      --color-blue: var(--blue-3);
+      --color-reverse: var(--blue-5);
+    }
+    &:nth-of-type(8) {
+      /* --color-blue: var(--blue-8); */
+      --color-reverse: var(--blue-3);
+      --color-reverse: var(--blue-5);
+    }
+    &:nth-of-type(9) {
+      /* --color-blue: var(--blue-9); */
+      --color-reverse: var(--blue-3);
+      --color-reverse: var(--blue-5);
+    }
+    &:nth-of-type(10) {
+      /* --color-blue: var(--blue-10); */
+      --color-reverse: var(--blue-3);
+      --color-reverse: var(--blue-5);
+    }
+    &:nth-of-type(11) {
+      /* --color-blue: var(--blue-11); */
+      --color-reverse: var(--blue-3);
+      --color-reverse: var(--blue-5);
+    }
+  }
+  .qr {
+    position: absolute;
+    bottom: 0mm;
+    right: 0mm;
+  }
+  svg {
+    background: white;
+    width: 30mm;
+    height: 30mm;
+  }
+}
+
+.entry {
+  padding: 1em;
+
+  .title {
+    margin: 0;
+    color: var(--color-contrast);
+    max-width: 100%;
+    font-size: 2em;
+    line-height: 1.2;
+    letter-spacing: 0;
+    font-weight: 800;
+  }
+  .author {
+    color: var(--color-contrast);
+    font-variant-caps: all-small-caps;
+    margin: 0;
+  }
+
+  > a {
+    color: inherit;
+  }
+  svg {
+    place-self: end end;
+    display: block;
+  }
+}
+
+.header {
+  font-size: 3em;
+  font-weight: 100;
+}

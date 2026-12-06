@@ -1,0 +1,22 @@
+<main>
+    <paged-page margin="0mm" width="{{ pageitem.data.width }}" height="{{ pageitem.data.height }}" bleed="{{ pageitem.data.bleed }}">
+    <div class="poster">
+        <ul class="entries">
+            <li class="header">
+                <h1>{{ pageitem.data.title }}</h1>
+                <p>{{ pageitem.data.vol }}</p>
+                <p>{{ pageitem.data.issue }}</p>
+                <p>{{ pageitem.data.date }}</p>
+            </li>
+            <li class="logo"></li>
+            {%- for b in pageitem.data.toc %}
+                <li class="entry">
+                    <span class="author">{{ b.author }}</span>
+                    <span class="title">{{ b.title }}</span> <a href="{{ b.url }}">{{ b.url | wbrToUrlInline | markdownifyInline | safe }}</a>
+                    <span class="qr">{{ b.url | qrgen(pageitem.data.color, pageitem.data.background) | safe }}</span>
+                </li>
+            {% endfor -%}
+        </ul>
+    </div>
+    </paged-page>
+</main>

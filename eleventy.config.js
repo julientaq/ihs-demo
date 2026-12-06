@@ -7,6 +7,7 @@ import markdownItPandoc from "markdown-it-pandoc";
 import pluginTOC from "./plugins-velour/plugins/velour-toc.js";
 import frenchtype from "./plugins-velour/plugins/velour-frenchtype.js";
 import velour from "./plugins-velour/velour.js";
+import custom from "./plugins-custom/custom.js";
 
 export default function (eleventyConfig) {
   // add base html to every url
@@ -14,6 +15,7 @@ export default function (eleventyConfig) {
 
   //velour basic
   eleventyConfig.addPlugin(velour);
+  eleventyConfig.addPlugin(custom);
 
   // set markdown setup
   let options = {

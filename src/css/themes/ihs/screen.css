@@ -1,10 +1,3 @@
-@import url(./common/_colors.css);
-@import url(./common/_fonts.css);
-@import url(./common/_reset.css);
-@import url(./common/_logo.css);
-
-@import url(./screen/_layout.css);
-@import url(./screen/_topbar.css);
 @import url(./screen/_content.css);
 @import url(./screen/_essay.css);
-@import url(./screen/_home.css);
+@import url(./screen/_home_2.css);

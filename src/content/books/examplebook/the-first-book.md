@@ -17,7 +17,7 @@ book:
   - type: print
     identifiers:
       isbn: 978-2-35031-797-7
-      ean: 9782350317977
+      ean: 9.782350317977e12
     dimensions:
       height: 245
       width: 280
@@ -32,8 +32,8 @@ book:
   - type: epub
     filename: example.epub
     identifiers:
-      isbn: 1234567899978
-      ean: 1234567899978
+      isbn: 1.234567899978e12
+      ean: 1.234567899978e12
     weight:
       numeric_weight: 92
       unit: Mo
@@ -43,8 +43,8 @@ book:
   - type: pdf
     url: "https://livres.louvre.fr/velour/le_louvre_guide_1912.pdf"
     identifiers:
-      isbn: 1234567899999
-      ean: 1234567899999
+      isbn: 1.234567899999e12
+      ean: 1.234567899999e12
     weight:
       numeric_weight: 60
       unit: Mo
@@ -53,7 +53,7 @@ book:
       currency: euro
   - type: web
     identifiers:
-      isbn: 1234567899999
+      isbn: 1.234567899999e12
       doi: 10.57232/1234567899999
     url: "https://livres.louvre.fr/le-musee-du-louvre"
     serverUrl: "https://livres.louvre.fr"
@@ -73,4 +73,4 @@ book:
 
 
 
-should have content
+should have content dd

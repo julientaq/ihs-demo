@@ -5,18 +5,27 @@
         — {{ book.metadata.title }}. {{ book.metadata.subtitle }}</title>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        {% if pageitem.data.theme %}
+        {#//the default for all pages#}
+        <link rel="stylesheet"
+              href="/css/themes/{{ pageitem.data.site.theme }}/default.css">
+        {#//the stylesheet per page #}
+        {% if pageitem.data.stylesheet %}
+            <link rel="stylesheet" href="{{ pageitem.data.stylesheet }}">
+        {% elif pageitem.data.theme %}
             <link rel="stylesheet"
                   href="/css/themes/{{ pageitem.data.theme }}/screen.css">
         {% elif pageitem.data.site.theme %}
             <link rel="stylesheet"
                   href="/css/themes/{{ pageitem.data.site.theme }}/screen.css">
         {% endif %}
+        <script type="module" src="/js/paged-page.js"></script>
     </head>
-    <body class="{{ bodyclass }} {{ pageitem.data.type }} {{ pageitem.data.bodyclass }} {% block bodyclass %} {% endblock bodyclass %}"
+    <body class="{{ bodyclass }} {{ pageitem.data.editype }} {{ pageitem.data.bodyclass }} {% block bodyclass %} {% endblock bodyclass %}"
           lang="{% if pageitem.data.lang %}{{ lang }}{% else %}{{ pageitem.data.site.lang }}{% endif %}">
         {% block topbar %}
-            {% include "./_partials/topbar.njk" %}
+            {% if pageitem.data.showmenu != false %}
+                {% include "./_partials/topbar.njk" %}
+            {% endif %}
         {% endblock topbar %}
         {% block toc %}
         {% endblock toc %}
@@ -24,15 +33,20 @@
         {% endblock nav %}
         {% block content %}
             {# //create a page master for each type of page #}
-            {% if pageitem.data.type == "home" %}
-                {% include "./masters/home.njk" %}
-            {% elif pageitem.data.type == "list" %}
-                {% include "./masters/list.njk" %}
-                {# # if it has no type, use the editype #}
+            {% if pageitem.data.editype == "overlay" %}
+                {% include "./gabarits/overlay.njk" %}
+            {% elif pageitem.data.editype == "poster" %}
+                {% include "./gabarits/poster.njk" %}
+            {% elif pageitem.data.editype == "home" %}
+                {% include "./gabarits/home.njk" %}
+            {% elif pageitem.data.editype == "homebis" %}
+                {% include "./gabarits/homebis.njk" %}
+            {% elif pageitem.data.editype == "list" %}
+                {% include "./gabarits/list.njk" %}
             {% elif pageitem.data.editype == "essays" %}
-                {% include "./masters/essay-single.njk" %}
+                {% include "./gabarits/essay-single.njk" %}
             {% else %}
-                {% include "./masters/default.njk" %}
+                {% include "./gabarits/default.njk" %}
             {% endif %}
         {% endblock content %}
         {% block nextbit %}

@@ -4,6 +4,16 @@
 // the dynamically created book collections
 
 export default function (eleventyConfig) {
+  eleventyConfig.addCollection("published", function (collectionApi) {
+    // create a collection for everything that need to be in the menu, using the menutitle metadata
+
+    let collection = collectionApi.getFilteredByGlob("./src/content/**/*.md");
+    collection = collection.filter((e) => e.data.published == true);
+    collection.forEach((entry) => {
+      entry.data.computedUrl = `/${entry.data.editype}/${entry.data.id}`;
+    });
+    return collection;
+  });
   eleventyConfig.addCollection("pages", function (collectionApi) {
     // create a collection for everything that need to be in the menu, using the menutitle metadata
 

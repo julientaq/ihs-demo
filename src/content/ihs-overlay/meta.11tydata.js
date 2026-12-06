@@ -1,5 +1,6 @@
 export default {
   permalink: false,
   sorties: ["web", "print"],
-  editype: "poster",
+  editype: "overlay",
+  showmenu: false,
 };

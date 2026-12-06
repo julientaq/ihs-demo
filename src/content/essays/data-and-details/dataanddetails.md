@@ -3,6 +3,7 @@ id: data-and-details
 title: Data and Detail
 author: Anthony J. Bruder
 version: 1
+published: true
 ---
 
 > *parvula despiciens conquirit maxima numquam* {.entryquote}

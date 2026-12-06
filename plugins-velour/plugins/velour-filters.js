@@ -1,4 +1,14 @@
 export default function (eleventyConfig, options) {
+  eleventyConfig.addFilter("wbrToUrlInline", function (data) {
+    data = data
+      .replace(/\/\//g, "//\u003Cwbr\u003E")
+      .replace(/\,/g, ",\u003Cwbr\u003E")
+      .replace(/(\/|\~|\-|\.|\,|\_|\?|\#|\%)/g, "\u003Cwbr\u003E$1")
+      .replace(/\-/g, "\u003Cwbr\u003E&#x2011;");
+    return data;
+    // return dom.serialize()
+  });
+
   eleventyConfig.addFilter("wbrToUrl", function (value) {
     const dom = new JSDOM(value);
     const document = dom.window.document;

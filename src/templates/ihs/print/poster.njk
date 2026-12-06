@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="{{ book.metadata.language }}">
+    <head>
+        <title>{%- include "./_partials/titlemeta.njk" %}
+        — {{ book.metadata.title }}. {{ book.metadata.subtitle }}</title>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        {% if pageitem.data.theme %}
+            <link rel="stylesheet"
+                  href="/css/themes/{{ pageitem.data.theme }}/print.css">
+        {% elif pageitem.data.site.theme %}
+            <link rel="stylesheet"
+                  href="/css/themes/{{ pageitem.data.site.theme }}/print.css">
+        {% endif %}
+        <script src="/js/paged-page.js"></script>
+    </head>
+    <body class="{{ bodyclass }} {{ pageitem.data.type }} {{ pageitem.data.bodyclass }} {% block bodyclass %} {% endblock bodyclass %}"
+          lang="{% if pageitem.data.lang %}{{ lang }}{% else %}{{ pageitem.data.site.lang }}{% endif %}">
+        {% block content %}
+            <paged-page width="{{ pageitem.data.width }}" height="{{ pageitem.data.height }}" bleed="{{ pageitem.data.bleed }}">
+            <div class="poster"></div>
+            </paged-page>
+        {% endblock content %}
+    </body>
+</html>

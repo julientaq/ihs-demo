@@ -3,9 +3,12 @@ id: guerrilla-open-access-manifesto
 title: Guerilla Open Access Manifesto
 author: Aaron Swartz
 version: 1
+published: true
 ---
 
 Information is power. But like all power, there are those who want to keep it for themselves. The world's entire scientific and cultural heritage, published over centuries in books and journals, is increasingly being digitized and locked up by a handful of private corporations. Want to read the papers featuring the most famous results of the sciences? You'll need to send enormous amounts to publishers like Reed Elsevier.
+
+There are those struggling to change this. The poster Access Movement has fought valiantly to ensure that scientists do not sign their copyrights awayposterbut instead ensure their work is published on the Internet, under terms that allow anyone to access it. But even under the best scenarios, their work will only apply to things published in the future. Everything up until now will have been lost.
 
 There are those struggling to change this. The Open Access Movement has fought valiantly to ensure that scientists do not sign their copyrights away but instead ensure their work is published on the Internet, under terms that allow anyone to access it. But even under the best scenarios, their work will only apply to things published in the future. Everything up until now will have been lost.
 
@@ -17,7 +20,7 @@ Those with access to these resources --- students, librarians, scientists --- yo
 
 # titre de niveau 1
 
-Meanwhile, those who have been locked out are not standing idly by. You have been sneaking through holes and climbing over fences, liberating the information locked up by the publishers and sharing them with your friends.
+Meanwhile, those who have been locked out[^1]  are not standing idly by. You have been sneaking through holes and climbing over fences, liberating the information locked up by the publishers and sharing them with your friends.
 
 But all of this action goes on in the dark, hidden underground. It's called stealing or piracy, as if sharing a wealth of knowledge were the moral equivalent of plundering a ship and murdering its crew. But sharing isn't immoral --- it's a moral imperative. Only those blinded by greed would refuse to let a friend make a copy.
 
@@ -32,3 +35,5 @@ With enough of us, around the world, we'll not just send a strong message opposi
 Will you join us?
 
 Aaron Swartz July 2008, Eremo, Italy
+
+[^1]: footnote text

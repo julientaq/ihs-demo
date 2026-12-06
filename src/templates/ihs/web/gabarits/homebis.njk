@@ -1,0 +1,18 @@
+<main class="home">
+    <section class="homelogo">
+        {% include "../../commons/_logo_6.njk" %}
+        <p class="sitetitle">{{ pageitem.data.site.title }}</p>
+    </section>
+    <section class="toread" id="intro">
+        {{ pageitem.content | safe }}
+    </section>
+    {% for page in collections.published %}
+        <section>
+            <img src="/images/{{ page.data.cover }}" alt="">
+            <!--<p class="type">{{ page.data.editype }}</p>-->
+            <h2 class="article-title">{{ page.data.title }}</h2>
+            <p class="author">{{ page.data.author }}</p>
+            <a class="home-link" href="{{ page.data.computedUrl }}">Read</a>
+        </section>
+    {% endfor %}
+</main>

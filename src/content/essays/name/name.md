@@ -1,0 +1,4 @@
+---
+id: whatever
+title: minimal
+---

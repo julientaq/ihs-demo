@@ -1,0 +1,61 @@
+body:has(.home) {
+  > .topbar {
+    height: 100%;
+    nav {
+      margin: auto 0;
+      position: sticky;
+      top: 5em;
+
+      height: max-content;
+    }
+    .logo {
+      display: none;
+    }
+  }
+}
+
+.homebis {
+  display: block;
+  main {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2vw;
+
+    > section {
+      padding: 2ch;
+      overflow: hidden;
+      aspect-ratio: 1;
+      background: orange;
+
+      a {
+        background: white;
+        text-transform: uppercase;
+        font-weight: 800;
+        text-decoration: none;
+        padding: 0 2ch;
+      }
+    }
+  }
+  #intro {
+    max-width: 40ch;
+    font-size: clamp(1.5em, calc(1em + 1vw), 3em);
+  }
+  .homelogo {
+    svg {
+      width: min(30%, 200px);
+      use {
+        stroke: var(--color-main);
+      }
+    }
+    .sitetitle {
+      font-family: compagnon;
+      font-weight: 500;
+      font-size: 1.5em;
+      margin-top: 0;
+    }
+  }
+}
+
+.author {
+  color: orange;
+}
