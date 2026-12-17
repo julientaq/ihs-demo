@@ -1,5 +1,6 @@
+{% set name = "ihsoverlay" %}
 <main>
-    <paged-page margin="0mm" width="{{ pageitem.data.width }}" height="{{ pageitem.data.height }}" bleed="{{ pageitem.data.bleed }}">
+    <paged-page margin="{{ pageitem.data.margins }}" width="{{ pageitem.data.width }}" height="{{ pageitem.data.height }}" bleed="{{ pageitem.data.bleed }}">
     <div class="poster">
         <ul class="entries">
             <li class="header">
@@ -8,13 +9,18 @@
                 <p>{{ pageitem.data.issue }}</p>
                 <p>{{ pageitem.data.date }}</p>
             </li>
-            {%- for b in pageitem.data.toc -%}
+            {{ content | safe }}
+            {#{%- for b in pageitem.data.toc -%}
                 <li class="entry">
-                    <span class="author">{{ b.author }}</span>
-                    <span class="title">{{ b.title }}</span> <a href="{{ b.url }}">{{ b.url | wbrToUrlInline | markdownifyInline | safe }}</a>
-                    <span class="qr">{{ b.url | qrgen(pageitem.data.color, pageitem.data.background) | safe }}</span>
+                    <img src="/images/{{ pageitem.data.id }}/{{ b.img.filename }}" alt="">
+                    <span class="letter">{{ name[loop.index - 1] }}</span>
+                    <div class="entry-content">
+                        <span class="author">{{ b.author }}</span>
+                        <span class="title">{{ b.title }}</span> <a href="{{ b.url }}">{{ b.url | wbrToUrlInline | markdownifyInline | safe }}</a>
+                        <span class="qr">{{ b.url | qrgen(pageitem.data.color, pageitem.data.background) | safe }}</span>
+                    </div>
                 </li>
-            {%- endfor -%}
+            {%- endfor -%}#}
             <li class="logo">{% include "./../../commons/_logo_6.njk" %}</li>
         </ul>
     </div>

@@ -73,6 +73,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "static/js": "js" });
   eleventyConfig.addPassthroughCopy({ "static/images": "images" });
   eleventyConfig.addPassthroughCopy({ "static/epubtemplate": "epub" });
+
   eleventyConfig.addPassthroughCopy({
     "static/images/epub": "epub/OEBPS/Images",
   });

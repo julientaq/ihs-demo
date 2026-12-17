@@ -3,6 +3,8 @@
 // configuration for the system
 import config from "./plugins/velour-configuration.js";
 
+import contentImagesPlugin from "./plugins/velour-copyImages.js";
+
 import yaml from "js-yaml";
 
 import velourcss from "./plugins/velour-css.js";
@@ -49,6 +51,8 @@ import velourInsertFig from "./plugins/velour-insertFig.js";
 export default function (eleventyConfig) {
   //collection for credits
   eleventyConfig.addPlugin(credits);
+
+  eleventyConfig.addPlugin(contentImagesPlugin);
 
   //collection for credits
   eleventyConfig.addPlugin(velourInsertFig);

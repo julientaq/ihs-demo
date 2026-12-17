@@ -5,9 +5,11 @@
         — {{ book.metadata.title }}. {{ book.metadata.subtitle }}</title>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        {#//the default for all pages#}
-        <link rel="stylesheet"
-              href="/css/themes/{{ pageitem.data.site.theme }}/default.css">
+        {#//defaultcss#}
+        {#//the defaultcss for the type of page -- in the metadata file #}
+        {% if pageitem.data.defaultcss %}
+            <link rel="stylesheet" href="{{ pageitem.data.defaultcss }}">
+        {% endif %}
         {#//the stylesheet per page #}
         {% if pageitem.data.stylesheet %}
             <link rel="stylesheet" href="{{ pageitem.data.stylesheet }}">
